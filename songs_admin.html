@@ -27,6 +27,9 @@ a{color:var(--navy)}
 .wd{margin-left:auto;font-size:12px;color:#6b6a66;font-weight:500;white-space:nowrap;letter-spacing:.02em}
 .top h1{font-size:18px;margin:0;font-weight:800;flex:1 1 auto;min-width:160px}
 .top h1 small{display:block;font-size:11.5px;font-weight:700;color:var(--accent-ink);letter-spacing:.06em}
+.ysel{display:inline-flex;align-items:center;gap:5px;font-weight:800;font-size:13px;color:var(--accent-ink)}
+.ysel select{border:1.5px solid var(--accent);border-radius:8px;padding:2px 6px;font-weight:800;background:#fff;color:var(--ink)}
+.ybadge{display:inline-block;font-size:12px;font-weight:900;color:#fff;background:var(--accent);border-radius:5px;padding:0 6px;margin-right:2px}
 .dirty{font-size:12.5px;font-weight:800;color:var(--warn);background:var(--warn-bg);border-radius:6px;padding:2px 8px}
 .clean{font-size:12.5px;font-weight:700;color:var(--ok);background:var(--ok-bg);border-radius:6px;padding:2px 8px}
 .btn{appearance:none;border:1px solid var(--line-strong);background:var(--surface);border-radius:8px;padding:5px 11px;font-weight:700;cursor:pointer;white-space:nowrap}
@@ -154,6 +157,7 @@ tr.next td.date::after{content:" 이번 주일";font-size:11px;background:#ffff0
 <div class="top"><div class="wrap">
   <div class="top-row">
     <h1><small>ZION CHOIR · ADMIN</small>찬양곡목 관리</h1>
+    <label class="ysel" for="yearSel">연도 <select id="yearSel"></select></label>
     <span id="dirtyBadge" class="clean">저장됨</span>
     <a class="btn portal" href="zion-portal.html" target="_blank" rel="noopener">시온포털 보기 ↗</a>
     <a class="btn" href="index.html" target="_blank" rel="noopener">보기 페이지 ↗</a>
@@ -190,10 +194,10 @@ tr.next td.date::after{content:" 이번 주일";font-size:11px;background:#ffff0
   <!-- 엑셀 -->
   <section class="view" id="v-excel" hidden>
     <div class="drop" id="drop">
-      <p style="margin:0 0 8px;font-weight:800">찬양곡목 엑셀(xlsx)을 끌어다 놓거나 선택하세요</p>
+      <p style="margin:0 0 8px;font-weight:800"><span class="ybadge" id="xYear"></span> 찬양곡목 엑셀(xlsx)을 끌어다 놓거나 선택하세요</p>
       <input type="file" id="xfile" accept=".xlsx,.xls">
       <p class="hint" style="margin:8px 0 0">기존 양식 그대로: B 날짜 · C 절기 · D 책명 · E 쪽 · F 제목(둘째 줄부터 * 설명) · G 유형 · H~L 합창/Sop/Alt/Ten/Bas 하이퍼링크<br>
-      <b id="importFromHint"></b> 이후 날짜만 비교합니다(설정에서 변경).</p>
+      엑셀의 날짜(예: 1.3)는 상단에서 고른 <b id="xYear2"></b>으로 읽고, <b id="importFromHint"></b> 이후 날짜만 비교합니다(설정에서 변경). 다른 연도의 곡은 건드리지 않습니다.</p>
     </div>
     <div id="xresult" hidden>
       <div class="toolbar" style="margin-top:10px">
@@ -218,15 +222,20 @@ tr.next td.date::after{content:" 이번 주일";font-size:11px;background:#ffff0
   <section class="view" id="v-settings" hidden>
     <div class="set-grid">
       <div class="card">
-        <h3>보기 페이지 상단</h3>
+        <h3><span class="ybadge" id="sYear"></span> 보기 페이지 상단</h3>
         <div class="fld"><label for="sTitle">제목</label><input id="sTitle"></div>
         <div class="fld" style="margin-top:6px"><label for="sSubLabel">강조 링크 문구</label><input id="sSubLabel"></div>
         <div class="fld" style="margin-top:6px"><label for="sSubUrl">강조 링크 주소</label><input id="sSubUrl" placeholder="https://"></div>
       </div>
       <div class="card">
         <h3>엑셀 · 화면 기준</h3>
-        <div class="fld"><label for="sFrom">엑셀 비교 시작 날짜</label><input type="date" id="sFrom"></div>
+        <div class="fld"><label for="sFrom"><span class="ybadge" id="sYear2"></span> 엑셀 비교 시작 날짜</label><input type="date" id="sFrom"></div>
         <div class="fld" style="margin-top:6px"><label for="sWidth">페이지 폭 기준 곡 날짜</label><input type="date" id="sWidth"><span class="hint">이 곡의 제목 줄이 한 줄에 들어가는 폭으로 맞춥니다.</span></div>
+      </div>
+      <div class="card">
+        <h3>연도 관리</h3>
+        <p class="hint" style="margin:0 0 6px">보기 페이지는 「이번 주일 찬양」이 속한 연도를 먼저 보여 주고, 연도 버튼으로 다른 해를 볼 수 있습니다. 새 연도는 상단 연도 목록의 <b>+ 새 연도 추가</b>로 만듭니다.</p>
+        <div id="yearInfo" class="hint"></div>
       </div>
       <div class="card">
         <h3>GitHub 연결</h3>
@@ -238,7 +247,7 @@ tr.next td.date::after{content:" 이번 주일";font-size:11px;background:#ffff0
         <h3>백업 · 되돌리기</h3>
         <div style="display:flex;gap:6px;flex-wrap:wrap">
           <button class="btn small" id="expJson" type="button">JSON 내려받기</button>
-          <button class="btn small" id="expXlsx" type="button">엑셀 내려받기</button>
+          <button class="btn small" id="expXlsx" type="button">엑셀 내려받기 (선택 연도)</button>
           <button class="btn small danger" id="btnRevert" type="button">저장 안 한 변경 버리기</button>
         </div>
         <p class="hint" style="margin:8px 0 0">저장할 때마다 GitHub에 이력이 남습니다. 예전 상태로 되돌려야 하면 <a href="https://github.com/yangji-madang/nsgc/commits/main/songs.json" target="_blank" rel="noopener">songs.json 변경 이력</a>에서 확인할 수 있습니다.</p>
@@ -302,7 +311,7 @@ const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;',
 const clone=o=>JSON.parse(JSON.stringify(o));
 
 let DATA=null, BASE=null;          // 현재 작업본 / 마지막으로 저장·불러온 본
-let monthSel=null, qText='';
+let monthSel=null, qText='', YEAR=null;   // YEAR: 지금 다루는 연도 ('2027' 등)
 
 /* ---------- 공통 ---------- */
 function toast(m,ms){const t=$('#toast');t.textContent=m;t.hidden=false;clearTimeout(t._t);t._t=setTimeout(()=>t.hidden=true,ms||3200);}
@@ -310,6 +319,8 @@ function todayKST(){try{const p=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/
 const TODAY=todayKST();
 const md=d=>`${+d.slice(5,7)}월 ${+d.slice(8,10)}일`;
 const md2=d=>`${+d.slice(5,7)}.${+d.slice(8,10)}`;
+const ymd=d=>`${d.slice(0,4)}.${+d.slice(5,7)}.${+d.slice(8,10)}`;
+const yOf=d=>String(d||'').slice(0,4);
 const isSunday=d=>new Date(d+'T00:00:00Z').getUTCDay()===0;
 const normTitle=t=>String(t||'').replace(/^\s*\d+\.\s*/,'').replace(/\s+/g,'');
 const sortSongs=a=>a.sort((x,y)=>x.date<y.date?-1:x.date>y.date?1:0);
@@ -322,6 +333,35 @@ function canon(d){ // 비교용 정규화
 function isDirty(){return DATA&&BASE&&canon(DATA)!==canon(BASE);}
 function saveDraft(){try{if(isDirty())localStorage.setItem(DRAFT,JSON.stringify(DATA));else localStorage.removeItem(DRAFT);}catch(e){}}
 function changed(){saveDraft();renderAll();}
+
+/* ---------- 연도 ---------- */
+function yearsAll(){ return [...new Set([...DATA.songs.map(s=>yOf(s.date)),...Object.keys(DATA.settings.years||{})])].filter(y=>/^\d{4}$/.test(y)).sort(); }
+function yearSongs(y){ return DATA.songs.filter(s=>yOf(s.date)===y); }
+function ysView(y){ // 보기 페이지 상단 문구 (연도별 설정이 없으면 기본 제목의 연도만 바꿈)
+  const o=(DATA.settings.years||{})[y]; if(o) return o;
+  const S=DATA.settings, baseY=String(S.year||'2026');
+  return {title:(S.title||'2026년 시온찬양대 찬양곡목').replace(/20\d\d/,y), subLabel:(S.subLabel||'2026년 주일 찬양보기').replace(/20\d\d/,y), subUrl:y===baseY?(S.subUrl||''):'', importFrom:y===baseY?(S.importFrom||''):''};
+}
+function ysEdit(y){ const S=DATA.settings; S.years=S.years||{}; if(!S.years[y]) S.years[y]=clone(ysView(y)); return S.years[y]; }
+function newYearSet(y){ return {title:`${y}년 시온찬양대 찬양곡목`, subLabel:`${y}년 주일 찬양보기`, subUrl:'', importFrom:`${y}-01-01`}; }
+function defaultYear(){ const nd=nextDate(); if(nd) return yOf(nd); const ys=yearsAll(); return ys[ys.length-1]||TODAY.slice(0,4); }
+function renderYearSel(){
+  const sel=$('#yearSel'), ys=yearsAll(); if(!ys.includes(YEAR)) ys.push(YEAR), ys.sort();
+  sel.innerHTML=ys.map(y=>`<option value="${y}"${y===YEAR?' selected':''}>${y}년 (${yearSongs(y).length}곡)</option>`).join('')+'<option value="__new">+ 새 연도 추가</option>';
+}
+function setYear(y){ if(y===YEAR) return; YEAR=y; monthSel=null; $('#xresult').hidden=true; XROWS=[]; fillSettings(); renderAll(); }
+$('#yearSel').addEventListener('change',e=>{
+  const v=e.target.value;
+  if(v==='__new'){
+    const ys=yearsAll(), ny=String((+(ys[ys.length-1]||TODAY.slice(0,4)))+1);
+    DATA.settings.years=DATA.settings.years||{};
+    if(!DATA.settings.years[ny]) DATA.settings.years[ny]=newYearSet(ny);
+    YEAR=null; setYear(ny); changed();
+    toast(`${ny}년을 추가했습니다. 「+ 새 곡 추가」나 「엑셀 올리기」로 곡을 넣고 GitHub에 저장하세요.`,5000);
+    return;
+  }
+  setYear(v);
+});
 
 /* ---------- 링크 모델 ---------- */
 function split(song){
@@ -367,7 +407,7 @@ function runChecks(songs){
     const dates=[...new Set(arr.map(x=>x.s.date))]; if(dates.length<2) return;
     const titles=new Set(arr.map(x=>normTitle(x.s.title)));
     if(titles.size<2) return; // 같은 곡을 다시 부른 경우
-    const desc=arr.map(x=>`${md2(x.s.date)} ${x.s.title} [${x.lab}]`).join('  =  ');
+    const desc=arr.map(x=>`${ymd(x.s.date)} ${x.s.title} [${x.lab}]`).join('  =  ');
     dates.forEach(d=>issues.push({date:d,level:'bad',msg:`다른 곡과 같은 링크 · ${desc}`,url:u}));
   });
   return issues;
@@ -375,7 +415,11 @@ function runChecks(songs){
 function issuesByDate(iss){const m={};iss.forEach(i=>{(m[i.date]=m[i.date]||[]).push(i);});return m;}
 
 /* ---------- 렌더링 ---------- */
-function renderAll(){renderTop();renderList();renderChecks();}
+function renderAll(){renderYearSel();renderTop();renderList();renderChecks();renderYearInfo();}
+function renderYearInfo(){
+  const box=$('#yearInfo'); if(!box) return;
+  box.innerHTML=yearsAll().map(y=>{const a=yearSongs(y); return `<div><b>${y}년</b> · ${a.length}곡${a.length?` (${md2(a[0].date)} ~ ${md2(a[a.length-1].date)})`:''} · 상단 제목 「${esc(ysView(y).title)}」</div>`;}).join('');
+}
 function renderTop(){
   const d=isDirty(), b=$('#dirtyBadge');
   b.className=d?'dirty':'clean'; b.textContent=d?'저장 안 된 변경 있음':'저장됨';
@@ -384,7 +428,8 @@ function renderTop(){
 function nextDate(){const f=DATA.songs.filter(s=>s.date>=TODAY);return f.length?f[0].date:null;}
 function renderList(){
   sortSongs(DATA.songs);
-  const months=[...new Set(DATA.songs.map(s=>+s.date.slice(5,7)))];
+  const ysongs=yearSongs(YEAR);
+  const months=[...new Set(ysongs.map(s=>+s.date.slice(5,7)))];
   const mc=$('#monthChips'); mc.innerHTML='';
   const mk=(lab,on,fn)=>{const b=document.createElement('button');b.type='button';b.className='chip'+(on?' on':'');b.textContent=lab;b.onclick=fn;mc.appendChild(b);};
   mk('전체',monthSel===null,()=>{monthSel=null;renderList();});
@@ -393,6 +438,7 @@ function renderList(){
   const q=qText.toLowerCase(); let n=0;
   const tb=$('#tb'); tb.innerHTML='';
   DATA.songs.forEach((s,i)=>{
+    if(yOf(s.date)!==YEAR) return;
     if(monthSel!==null&&+s.date.slice(5,7)!==monthSel) return;
     if(q&&(s.title+' '+s.book+' '+(s.season||'')+' '+(s.note||'')).toLowerCase().indexOf(q)<0) return;
     n++;
@@ -411,7 +457,7 @@ function renderList(){
       <td class="act"><button class="btn small" data-a="edit" data-i="${i}">편집</button> <button class="btn small copy" data-a="copy" data-i="${i}">복사</button></td>`;
     tb.appendChild(tr);
   });
-  $('#listCount').textContent=`${n}곡 표시 (전체 ${DATA.songs.length}곡) · 링크 ${DATA.songs.reduce((a,s)=>a+linkStats(s),0)}개`;
+  $('#listCount').textContent=ysongs.length?`${YEAR}년 ${n}곡 표시 (${YEAR}년 ${ysongs.length}곡 · 링크 ${ysongs.reduce((a,s)=>a+linkStats(s),0)}개 / 전체 연도 ${DATA.songs.length}곡)`:`${YEAR}년 곡이 아직 없습니다. 「+ 새 곡 추가」 또는 「엑셀 올리기」로 넣어 주세요.`;
 }
 $('#tb').addEventListener('click',e=>{
   const b=e.target.closest('button[data-a]'); if(!b) return;
@@ -430,7 +476,7 @@ function renderChecks(){
   const LV={bad:'오류',warn:'확인',info:'참고'};
   iss.forEach(i=>{
     const d=document.createElement('div'); d.className='issue';
-    d.innerHTML=`<span class="badge ${i.level}">${LV[i.level]}</span><b style="white-space:nowrap">${md2(i.date)}</b><span class="what">${esc(i.msg)}</span><button class="btn small" type="button">편집</button>`;
+    d.innerHTML=`<span class="badge ${i.level}">${LV[i.level]}</span><b style="white-space:nowrap">${ymd(i.date)}</b><span class="what">${esc(i.msg)}</span><button class="btn small" type="button">편집</button>`;
     d.querySelector('button').onclick=()=>{const s=DATA.songs.find(x=>x.date===i.date); if(s) openDlg(s);};
     box.appendChild(d);
   });
@@ -449,7 +495,7 @@ function rfRow(r){
 }
 function openDlg(song,asNew){
   editing=song; isNew=!!asNew||!DATA.songs.includes(song);
-  $('#dlgTitle').textContent=isNew?'새 곡 추가':`${md(song.date)} 곡 편집`;
+  $('#dlgTitle').textContent=isNew?`새 곡 추가 (${YEAR}년)`:`${yOf(song.date)}년 ${md(song.date)} 곡 편집`;
   $('#fDate').value=song.date||''; $('#fSeason').value=song.season||''; $('#fBook').value=song.book||'';
   $('#fPage').value=song.page||''; $('#fTitle').value=song.title||''; $('#fNote').value=song.note||'';
   const books=[...new Set(DATA.songs.map(s=>s.book).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'ko',{numeric:true}));
@@ -459,7 +505,7 @@ function openDlg(song,asNew){
   // 특수 항목(메시아 공연·전체보기·추가 버튼·파트 안내문)은 편집하지 않고 그대로 유지 — 무엇이 유지되는지만 표시
   const keep=[];
   if(sp.fullUrl) keep.push(`전체보기 버튼 「${sp.fullName||'전체보기'}」`);
-  if(sp.msV||sp.msA) keep.push('2025 메시아 공연 '+[sp.msV?'합창영상':'',sp.msA?'합창 mp3':''].filter(Boolean).join('·'));
+  if(sp.msV||sp.msA) keep.push(((song.links||[]).find(l=>l.part==='Messiah'&&l.group)||{group:'2025 메시아 공연'}).group+' '+[sp.msV?'합창영상':'',sp.msA?'합창 mp3':''].filter(Boolean).join('·'));
   sp.ex.forEach(e=>keep.push(`${PN[e.part]} 「${e.name}」 버튼`));
   Object.entries(pn).forEach(([p,v])=>keep.push(`${PN[p]} 안내문 「${v}」`));
   $('#keepInfo').hidden=!keep.length;
@@ -489,7 +535,7 @@ $('#dlgOk').onclick=()=>{
   const date=$('#fDate').value, title=$('#fTitle').value.trim();
   if(!date) return err('날짜를 입력하세요.');
   if(!title) return err('제목을 입력하세요.');
-  if(DATA.songs.some(s=>s!==editing&&s.date===date)) return err(`${md(date)} 곡이 이미 있습니다. 날짜를 확인하세요.`);
+  if(DATA.songs.some(s=>s!==editing&&s.date===date)) return err(`${ymd(date)} 곡이 이미 있습니다. 날짜를 확인하세요.`);
   const links=[];
   $$('#lt input[data-p]').forEach(i=>{const v=i.value.trim(); if(v) links.push({part:i.dataset.p,type:i.dataset.t,url:v});});
   // 특수 항목은 기존 값을 그대로 이어붙임
@@ -505,9 +551,17 @@ $('#dlgOk').onclick=()=>{
   if(Object.keys(pn).length) s.partNotes=pn;
   s.manual=true;
   if(isNew) DATA.songs.push(s); else Object.keys(editing).forEach(k=>delete editing[k]), Object.assign(editing,s);
-  closeDlg(); changed(); toast(isNew?'추가했습니다. GitHub에 저장해야 반영됩니다.':'적용했습니다. GitHub에 저장해야 반영됩니다.');
+  const moved=yOf(date)!==YEAR;
+  closeDlg(); if(moved){ YEAR=yOf(date); monthSel=null; fillSettings(); } changed();
+  toast((isNew?'추가했습니다.':'적용했습니다.')+(moved?` ${YEAR}년 목록으로 이동했습니다.`:'')+' GitHub에 저장해야 반영됩니다.',moved?5000:3200);
 };
-$('#btnAdd').onclick=()=>openDlg({date:'',season:'',book:'',page:'',title:'',links:[]},true);
+function suggestDate(){ // 이 연도 마지막 곡 다음 주일, 곡이 없으면 이 연도 첫 주일
+  const ys=yearSongs(YEAR), t=ys.length?new Date(ys[ys.length-1].date+'T00:00:00Z'):new Date(Date.UTC(+YEAR,0,1));
+  if(ys.length) t.setUTCDate(t.getUTCDate()+1);
+  while(t.getUTCDay()!==0) t.setUTCDate(t.getUTCDate()+1);
+  const d=t.toISOString().slice(0,10); return yOf(d)===YEAR&&!DATA.songs.some(s=>s.date===d)?d:'';
+}
+$('#btnAdd').onclick=()=>openDlg({date:suggestDate(),season:'',book:'',page:'',title:'',links:[]},true);
 
 /* ---------- 엑셀 ---------- */
 function cellText(c){ if(!c) return ''; if(c.t==='n') return String(c.v); return String(c.v==null?'':c.v); }
@@ -525,7 +579,7 @@ function iso(y,m,d){ const t=new Date(Date.UTC(y,m-1,d)); if(t.getUTCMonth()!==m
 function parseWorkbook(buf){
   const wb=XLSX.read(buf,{type:'array'});
   const name=wb.SheetNames.find(n=>/주일/.test(n))||wb.SheetNames[0], ws=wb.Sheets[name];
-  const rng=XLSX.utils.decode_range(ws['!ref']); const year=+(DATA.settings.year||TODAY.slice(0,4));
+  const rng=XLSX.utils.decode_range(ws['!ref']); const year=+YEAR;   // 엑셀의 「월.일」은 상단에서 고른 연도로 읽음
   // 하이퍼링크가 여러 칸에 걸쳐 있으면 빈 옆 칸에도 같은 링크가 붙으므로, 글자가 있는 칸만 사용
   const C=(col,r)=>ws[col+r], link=c=>c&&c.l&&c.l.Target&&cellText(c).trim()?String(c.l.Target).trim():'';
   const PC={H:'All',I:'Sop',J:'Alt',K:'Ten',L:'Bas'};
@@ -544,7 +598,7 @@ function parseWorkbook(buf){
       type='youtube';
     } else if(cur){
       if(/메시아/.test(g)){
-        Object.keys(PC).forEach(col=>{const c=C(col,r),u=link(c); if(u){const nm=cellText(c).trim(); cur.links.push({part:'Messiah',type:/영상/.test(nm)?'mp4':'mp3',url:u,name:nm});}});
+        Object.keys(PC).forEach(col=>{const c=C(col,r),u=link(c); if(u){const nm=cellText(c).trim(); cur.links.push({part:'Messiah',type:/영상/.test(nm)?'mp4':'mp3',url:u,name:nm,group:g});}});
         continue;
       }
       if(/mp3/i.test(g)) type='mp3'; else if(/동영상/.test(g)) type='mp4'; else continue;
@@ -570,15 +624,17 @@ function diffSong(a,b){
   const pa=JSON.stringify(a.partNotes||{}), pb=JSON.stringify(b.partNotes||{}); if(pa!==pb) ch.push('파트 안내문 변경');
   return ch;
 }
-let XROWS=[];
+let XROWS=[], XOTHER=0;
 function handleFile(f){
   if(!f) return;
   if(typeof XLSX==='undefined'){ toast('엑셀 읽기 도구를 불러오지 못했습니다. 인터넷 연결을 확인하고 새로고침하세요.'); return; }
   const rd=new FileReader();
   rd.onload=()=>{
     let xs; try{ xs=parseWorkbook(new Uint8Array(rd.result)); }catch(e){ toast('엑셀을 읽지 못했습니다: '+e.message); return; }
-    const from=DATA.settings.importFrom||'0000';
-    xs=xs.filter(s=>s.date>=from);
+    const f0=ysView(YEAR).importFrom||'', from=f0&&yOf(f0)===YEAR?f0:`${YEAR}-01-01`;
+    const other=xs.filter(s=>yOf(s.date)!==YEAR).length;
+    xs=xs.filter(s=>yOf(s.date)===YEAR&&s.date>=from);
+    XOTHER=other;
     const cur={}; DATA.songs.forEach(s=>cur[s.date]=s);
     XROWS=[];
     xs.forEach(x=>{
@@ -587,7 +643,7 @@ function handleFile(f){
       else{ const ch=diffSong(o,m); XROWS.push({kind:ch.length?'chg':'same',date:x.date,song:m,ch,on:ch.length>0&&!o.manual,manual:!!o.manual}); }
     });
     const xd=new Set(xs.map(s=>s.date));
-    DATA.songs.filter(s=>s.date>=from&&!xd.has(s.date)).forEach(s=>XROWS.push({kind:'del',date:s.date,song:s,ch:[],on:false}));
+    DATA.songs.filter(s=>yOf(s.date)===YEAR&&s.date>=from&&!xd.has(s.date)).forEach(s=>XROWS.push({kind:'del',date:s.date,song:s,ch:[],on:false}));
     XROWS.sort((a,b)=>a.date<b.date?-1:1);
     renderX(f.name);
   };
@@ -595,7 +651,9 @@ function handleFile(f){
 }
 function renderX(fname){
   const c={new:0,chg:0,same:0,del:0}; XROWS.forEach(r=>c[r.kind]++);
-  $('#xsummary').textContent=`${fname} · 신규 ${c.new} · 변경 ${c.chg} · 동일 ${c.same} · 엑셀에 없음 ${c.del}`;
+  const fy=(String(fname).match(/20\d\d/)||[])[0];
+  if(fy&&fy!==YEAR) toast(`파일 이름은 ${fy}년인데 지금 ${YEAR}년으로 읽었습니다. 연도가 맞는지 상단 연도를 확인하세요.`,7000);
+  $('#xsummary').textContent=`${YEAR}년 · ${fname} · 신규 ${c.new} · 변경 ${c.chg} · 동일 ${c.same} · 엑셀에 없음 ${c.del}${XOTHER?` · 다른 연도 날짜 ${XOTHER}곡 제외`:''}`;
   const box=$('#xlist'); box.innerHTML='';
   const KL={new:'<span class="badge ok">신규</span>',chg:'<span class="badge warn">변경</span>',same:'<span class="badge">동일</span>',del:'<span class="badge bad">엑셀에 없음</span>'};
   XROWS.forEach((r,i)=>{
@@ -634,14 +692,17 @@ drop.addEventListener('drop',e=>handleFile(e.dataTransfer.files[0]));
 
 /* ---------- 설정 ---------- */
 function fillSettings(){
-  const S=DATA.settings;
-  $('#sTitle').value=S.title||''; $('#sSubLabel').value=S.subLabel||''; $('#sSubUrl').value=S.subUrl||'';
-  $('#sFrom').value=S.importFrom||''; $('#sWidth').value=S.widthRef||'';
-  $('#importFromHint').textContent=S.importFrom?md(S.importFrom):'처음';
+  const S=DATA.settings, Y=ysView(YEAR);
+  $('#sTitle').value=Y.title||''; $('#sSubLabel').value=Y.subLabel||''; $('#sSubUrl').value=Y.subUrl||'';
+  const f=Y.importFrom&&yOf(Y.importFrom)===YEAR?Y.importFrom:'';
+  $('#sFrom').value=f; $('#sFrom').min=`${YEAR}-01-01`; $('#sFrom').max=`${YEAR}-12-31`; $('#sWidth').value=S.widthRef||'';
+  ['#sYear','#sYear2','#xYear'].forEach(id=>$(id).textContent=YEAR+'년'); $('#xYear2').textContent=YEAR+'년';
+  $('#importFromHint').textContent=f?md(f):`${YEAR}년 처음`;
 }
-[['#sTitle','title'],['#sSubLabel','subLabel'],['#sSubUrl','subUrl'],['#sFrom','importFrom'],['#sWidth','widthRef']].forEach(([id,k])=>{
-  $(id).addEventListener('change',e=>{DATA.settings[k]=e.target.value.trim(); fillSettings(); changed();});
+[['#sTitle','title'],['#sSubLabel','subLabel'],['#sSubUrl','subUrl'],['#sFrom','importFrom']].forEach(([id,k])=>{
+  $(id).addEventListener('change',e=>{ysEdit(YEAR)[k]=e.target.value.trim(); fillSettings(); changed();});
 });
+$('#sWidth').addEventListener('change',e=>{DATA.settings.widthRef=e.target.value.trim(); fillSettings(); changed();});
 try{$('#tok').value=localStorage.getItem(TK)||''; $('#tokSave').checked=!!localStorage.getItem(TK);}catch(e){}
 $('#tokSave').onchange=()=>{try{if($('#tokSave').checked&&$('#tok').value.trim())localStorage.setItem(TK,$('#tok').value.trim());else localStorage.removeItem(TK);}catch(e){}};
 $('#tok').onchange=()=>{ if($('#tokSave').checked){ try{localStorage.setItem(TK,$('#tok').value.trim());}catch(e){} } };
@@ -657,9 +718,9 @@ function download(name,blob){const a=document.createElement('a');a.href=URL.crea
 $('#expJson').onclick=()=>download(`songs_${TODAY}.json`,new Blob([JSON.stringify(DATA,null,1)],{type:'application/json'}));
 $('#expXlsx').onclick=()=>{
   if(typeof XLSX==='undefined'){toast('엑셀 도구를 불러오지 못했습니다.');return;}
-  const rows=[['■ '+(DATA.settings.title||'찬양곡목')],[],[],[],['','Date','절기','책명','Page','제목','유형','합창','Sop.','Alt.','Ten.','Bas.']];
+  const rows=[['■ '+(ysView(YEAR).title||'찬양곡목')],[],[],[],['','Date','절기','책명','Page','제목','유형','합창','Sop.','Alt.','Ten.','Bas.']];
   const links=[];
-  sortSongs(DATA.songs).forEach(s=>{
+  sortSongs(DATA.songs).filter(s=>yOf(s.date)===YEAR).forEach(s=>{
     const sp=split(s), title=s.title+(s.note?'\n'+s.note:'');
     const base=['',md2(s.date),s.season||'',s.book||'',s.page||'',title];
     if(sp.fullUrl){ rows.push([...base,sp.fullName]); links.push([rows.length,'G',sp.fullUrl]); return; }
@@ -669,18 +730,18 @@ $('#expXlsx').onclick=()=>{
       PARTS.forEach(([p,pl],j)=>{const u=sp.grid[p][t]; row.push(u?pl:''); if(u) links.push([rows.length+1,'HIJKL'[j],u]);});
       rows.push(row);
     });
-    if(sp.msV||sp.msA){ rows.push(['','','','','','','2025 메시아 공연',sp.msV?'합창영상':'','',sp.msA?'합창 mp3':'']); if(sp.msV)links.push([rows.length,'H',sp.msV]); if(sp.msA)links.push([rows.length,'J',sp.msA]); }
+    if(sp.msV||sp.msA){ rows.push(['','','','','','',((s.links||[]).find(l=>l.part==='Messiah'&&l.group)||{group:'2025 메시아 공연'}).group,sp.msV?'합창영상':'','',sp.msA?'합창 mp3':'']); if(sp.msV)links.push([rows.length,'H',sp.msV]); if(sp.msA)links.push([rows.length,'J',sp.msA]); }
   });
   const ws=XLSX.utils.aoa_to_sheet(rows);
   links.forEach(([r,c,u])=>{const a=c+r; if(ws[a]) ws[a].l={Target:u};});
   const wb=XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb,ws,'주일별');
-  XLSX.writeFile(wb,`찬양곡목_${TODAY}.xlsx`);
+  XLSX.writeFile(wb,`찬양곡목_${YEAR}_${TODAY}.xlsx`);
 };
 let revArm=0;
 $('#btnRevert').onclick=function(){
   if(!isDirty()){toast('버릴 변경이 없습니다.');return;}
   if(Date.now()-revArm>3000){revArm=Date.now();this.textContent='한 번 더 누르면 버립니다';setTimeout(()=>this.textContent='저장 안 한 변경 버리기',3000);return;}
-  DATA=clone(BASE); fillSettings(); changed(); this.textContent='저장 안 한 변경 버리기'; toast('마지막 저장 상태로 되돌렸습니다.');
+  DATA=clone(BASE); if(!yearsAll().includes(YEAR)) YEAR=defaultYear(); fillSettings(); changed(); this.textContent='저장 안 한 변경 버리기'; toast('마지막 저장 상태로 되돌렸습니다.');
 };
 
 /* ---------- 탭 ---------- */
@@ -688,7 +749,7 @@ function switchTab(t){ $$('.tab').forEach(b=>b.setAttribute('aria-selected',Stri
 $$('.tab').forEach(b=>b.onclick=()=>switchTab(b.dataset.tab));
 
 /* ---------- 미리보기 · 저장 ---------- */
-$('#btnPreview').onclick=()=>{ try{localStorage.setItem(DRAFT,JSON.stringify(DATA));}catch(e){} const w=window.open('index.html?preview=1','_blank'); if(!w) location.href='index.html?preview=1'; };
+$('#btnPreview').onclick=()=>{ try{localStorage.setItem(DRAFT,JSON.stringify(DATA));}catch(e){} const u='index.html?preview=1&year='+YEAR; const w=window.open(u,'_blank'); if(!w) location.href=u; };
 async function ghGet(tok){
   const r=await fetch(`https://api.github.com/repos/${REPO}/contents/${FPATH}?ref=${BRANCH}&t=${Date.now()}`,{headers:{Authorization:'Bearer '+tok,Accept:'application/vnd.github+json'},cache:'no-store'});
   if(r.status===404) return null; if(!r.ok) throw new Error('조회 실패 '+r.status);
@@ -718,7 +779,14 @@ window.addEventListener('beforeunload',e=>{ if(isDirty()){ e.preventDefault(); e
 
 /* ---------- 시작 ---------- */
 function banner(cls,html,btns){const d=document.createElement('div');d.className='banner '+cls;d.innerHTML='<span>'+html+'</span>';(btns||[]).forEach(([l,fn,c])=>{const b=document.createElement('button');b.type='button';b.className='btn small '+(c||'');b.textContent=l;b.onclick=()=>{fn();d.remove();};d.appendChild(b);});$('#banners').appendChild(d);return d;}
-function normalize(d){ d=d||{}; d.settings=d.settings||{}; d.songs=Array.isArray(d.songs)?d.songs:[]; d.songs.forEach(s=>{s.links=s.links||[];}); sortSongs(d.songs); return d; }
+function normalize(d){
+  d=d||{}; d.settings=d.settings||{}; d.songs=Array.isArray(d.songs)?d.songs:[]; d.songs.forEach(s=>{s.links=s.links||[];}); sortSongs(d.songs);
+  // 예전 형식(한 해짜리 설정) → 연도별 설정으로 옮김
+  const S=d.settings; S.years=S.years||{};
+  const by=String(S.year||(d.songs[0]?d.songs[0].date.slice(0,4):''));
+  if(by&&!S.years[by]&&(S.title||S.subLabel||S.subUrl)) S.years[by]={title:S.title||'',subLabel:S.subLabel||'',subUrl:S.subUrl||'',importFrom:S.importFrom||''};
+  return d;
+}
 (async()=>{
   let remote=null; const tok=getTok();
   try{ if(tok){ const g=await ghGet(tok); if(g) remote=JSON.parse(unb64(g.content)); } }catch(e){}
@@ -728,11 +796,11 @@ function normalize(d){ d=d||{}; d.settings=d.settings||{}; d.songs=Array.isArray
   let draft=null; try{ draft=JSON.parse(localStorage.getItem(DRAFT)); }catch(e){}
   if(draft&&draft.songs&&canon(normalize(draft))!==canon(BASE)){
     banner('warn',`<b>저장 안 한 초안이 있습니다.</b> 이어서 작업할까요?`,[
-      ['초안 이어서',()=>{DATA=normalize(draft); fillSettings(); changed();},'primary'],
+      ['초안 이어서',()=>{DATA=normalize(draft); if(!yearsAll().includes(YEAR)) YEAR=defaultYear(); fillSettings(); changed();},'primary'],
       ['버리기',()=>{try{localStorage.removeItem(DRAFT);}catch(e){}}]]);
   }
   if(!tok) banner('info','저장하려면 <b>설정</b> 탭에서 GitHub 토큰을 입력하세요. 출석관리 페이지에서 토큰을 기억해 두셨다면 자동으로 사용합니다.');
-  fillSettings(); renderAll();
+  YEAR=defaultYear(); fillSettings(); renderAll();
 })();
 })();
 </script>

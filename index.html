@@ -116,6 +116,8 @@
 
   main{padding:8px 6px 28px;}
   .wd-foot{text-align:right;padding:0 12px 16px;font-size:12px;color:var(--ink-faint);font-weight:500}
+  .year-div{margin:6px 4px 6px; padding:2px 0 3px; font-size:14px; font-weight:900; color:var(--accent-ink); border-bottom:2px solid var(--accent);}
+  .year-div:first-child{margin-top:0;}
   .count-row{font-size:12.5px; color:var(--ink-faint); padding:0 4px 8px;}
   .count-row strong{color:var(--ink-soft);}
   .empty-state{text-align:center; padding:50px 20px; color:var(--ink-faint); font-size:14px;}
@@ -198,7 +200,7 @@
 <div class="topbar" id="topbar">
 <header>
   <a class="zp-btn" href="zion-portal.html">시온포털 보기</a>
-  <p class="eyebrow">Zion Choir · 2026</p>
+  <p class="eyebrow" id="eyebrow">Zion Choir · 2026</p>
   <h1 id="pageTitle">2026년 시온찬양대 찬양곡목</h1>
   <p class="sub-wrap"><a class="sub" id="subLink" href="https://youtube.com/playlist?list=PLGf8Obfd0OaNlgdqO9u-beAlpkDgnm6vS&si=nNEZBZcAMJ9IrshT" target="_blank" rel="noopener noreferrer">2026년 주일 찬양보기 ↗</a></p>
 </header>
@@ -210,7 +212,8 @@
     <button id="clearSearch" type="button" aria-label="검색어 지우기" hidden>×</button>
   </div>
   <div class="filter-panel">
-    <div class="chip-group"><div class="label">월</div><div class="chips" id="monthChips"></div></div>
+    <div class="chip-group" id="yearGroup"><div class="label">연도</div><div class="chips" id="yearChips"></div></div>
+    <div class="chip-group" id="monthGroup"><div class="label">월</div><div class="chips" id="monthChips"></div></div>
     <div class="chip-group"><div class="label">파트</div><div class="chips" id="partChips"></div></div>
     <div class="chip-group"><div class="label">파일</div><div class="chips" id="typeChips"></div></div>
     <div class="chip-group book-group"><div class="label">책명</div><div class="book-all" id="bookAll"></div><div class="chips" id="bookChips"></div></div>
@@ -1912,13 +1915,32 @@
 <script>
 function startApp(){
   var SET = window.__SETTINGS || {};
-  if(SET.title){ document.getElementById('pageTitle').textContent = SET.title; }
   var subA = document.getElementById('subLink');
-  if(SET.subLabel){ subA.textContent = SET.subLabel + ' ↗'; }
-  if(SET.subUrl){ subA.href = SET.subUrl; }
-  if(SET.subLabel === '' ){ subA.parentNode.hidden = true; }
-  var raw = (window.__SONG_DATA || JSON.parse(document.getElementById('song-data').textContent))
+  var ALLSONGS = (window.__SONG_DATA || JSON.parse(document.getElementById('song-data').textContent))
               .sort(function(a,b){ return a.date < b.date ? -1 : a.date > b.date ? 1 : 0; });
+  function yr(s){ return s.date.slice(0,4); }
+  var YEARS = Array.from(new Set(ALLSONGS.map(yr))).sort();
+  // 연도별 상단 문구: settings.years[연도] → 없으면 기본 제목의 연도만 바꿔서 사용
+  function yearSet(y){
+    var o = (SET.years || {})[y];
+    if(o) return o;
+    var baseY = String(SET.year || '2026');
+    return {
+      title: (SET.title || '2026년 시온찬양대 찬양곡목').replace(/20\d\d/, y),
+      subLabel: (SET.subLabel != null ? SET.subLabel : '2026년 주일 찬양보기').replace(/20\d\d/, y),
+      subUrl: y === baseY ? (SET.subUrl || subA.getAttribute('href')) : ''
+    };
+  }
+  function applyHeader(y){
+    var o = yearSet(y);
+    var t = o.title || (y + '년 시온찬양대 찬양곡목');
+    document.getElementById('pageTitle').textContent = t;
+    document.getElementById('eyebrow').textContent = 'Zion Choir · ' + y;
+    document.title = t.replace(/년\s*/, ' ');
+    if(o.subLabel && o.subUrl){ subA.textContent = o.subLabel + ' ↗'; subA.href = o.subUrl; subA.parentNode.hidden = false; }
+    else subA.parentNode.hidden = true;
+  }
+  var raw = ALLSONGS;   // 현재 선택한 연도의 곡 (연도 선택 시 바뀜)
 
   var PARTS = [{key:'ALL',label:'전체'},{key:'All',label:'합창'},{key:'Sop',label:'Sop.'},{key:'Alt',label:'Alt.'},{key:'Ten',label:'Ten.'},{key:'Bas',label:'Bas.'}];
   var TYPES = [{key:'ALL',label:'전체'},{key:'youtube',label:'유튜브'},{key:'mp3',label:'mp3다운로드'},{key:'mp4',label:'동영상다운로드'}];
@@ -1940,31 +1962,42 @@ function startApp(){
   }
   var TODAY = todayKST();
   // 오늘 또는 오늘 이후 가장 가까운 찬양일 (모두 지났으면 마지막 곡)
-  var nextSong = raw.filter(function(s){ return s.date >= TODAY; })[0] || raw[raw.length-1];
+  var nextSong = ALLSONGS.filter(function(s){ return s.date >= TODAY; })[0] || ALLSONGS[ALLSONGS.length-1];
   var NEXT_DATE = nextSong ? nextSong.date : null;
-  // [월] 기본 선택: 이번 달 이후의 월
   var curMonth = parseInt(TODAY.slice(5,7),10), curYear = TODAY.slice(0,4);
-  var defaultMonths = null;
-  if(curYear === '2026'){
-    var ms = Array.from(new Set(raw.map(function(s){ return parseInt(s.date.slice(5,7),10); })))
-               .filter(function(m){ return m >= curMonth; }).sort(function(a,b){ return a-b; });
-    if(ms.length) defaultMonths = ms;
-  }
-  var state = {part:'ALL', type:'ALL', q:'', months:defaultMonths, book:'ALL'};
-  // 책명: 괄호 설명을 뺀 이름으로 묶어 계열순 정렬
-  function bookKey(s){ return (s.book || '').replace(/\s*\(.*?\)\s*/g, '').trim(); }
-  var BOOKS = [{key:'ALL', label:'전체'}].concat(
-    Array.from(new Set(raw.map(bookKey).filter(Boolean)))
-      .sort(function(a,b){
-        // 시온 계열 → 중앙 계열 → 메시아 → 기타, 같은 계열 안에서는 번호순
-        function grp(x){ return x.indexOf('시온') === 0 ? 0 : x.indexOf('중앙') === 0 ? 1 : x.indexOf('메시아') === 0 ? 2 : 3; }
-        return grp(a) - grp(b) || a.localeCompare(b, 'ko', {numeric:true});
-      })
-      .map(function(b){ return {key:b, label:b}; }));
-
+  // 기본 연도: 이번 주일 찬양이 속한 연도 (주소에 ?year=2027 이 있으면 그 연도, ?year=all 은 전체)
+  var DEF_YEAR = nextSong ? yr(nextSong) : (YEARS[YEARS.length-1] || curYear);
+  var qy = (location.search.match(/[?&]year=(\d{4}|all)/i) || [])[1];
+  var startYear = qy && qy.toLowerCase() === 'all' && YEARS.length > 1 ? 'ALL' : (qy && YEARS.indexOf(qy) !== -1 ? qy : DEF_YEAR);
   function month(s){ return parseInt(s.date.slice(5,7),10); }
   function day(s){ return parseInt(s.date.slice(8,10),10); }
-  var MONTHS = Array.from(new Set(raw.map(month))).sort(function(a,b){ return a-b; });
+  // [월] 기본 선택: 올해를 보고 있으면 이번 달 이후의 월, 다른 연도는 전체
+  function defaultMonths(y){
+    if(y !== curYear) return null;
+    var ms = Array.from(new Set(raw.map(month))).filter(function(m){ return m >= curMonth; }).sort(function(a,b){ return a-b; });
+    return ms.length ? ms : null;
+  }
+  var state = {year:startYear, part:'ALL', type:'ALL', q:'', months:null, book:'ALL'};
+  // 책명: 괄호 설명을 뺀 이름으로 묶어 계열순 정렬
+  function bookKey(s){ return (s.book || '').replace(/\s*\(.*?\)\s*/g, '').trim(); }
+  var BOOKS = [], MONTHS = [];
+  function buildYearLists(){
+    raw = state.year === 'ALL' ? ALLSONGS : ALLSONGS.filter(function(s){ return yr(s) === state.year; });
+    BOOKS = [{key:'ALL', label:'전체'}].concat(
+      Array.from(new Set(raw.map(bookKey).filter(Boolean)))
+        .sort(function(a,b){
+          // 시온 계열 → 중앙 계열 → 메시아 → 기타, 같은 계열 안에서는 번호순
+          function grp(x){ return x.indexOf('시온') === 0 ? 0 : x.indexOf('중앙') === 0 ? 1 : x.indexOf('메시아') === 0 ? 2 : 3; }
+          return grp(a) - grp(b) || a.localeCompare(b, 'ko', {numeric:true});
+        })
+        .map(function(b){ return {key:b, label:b}; }));
+    MONTHS = Array.from(new Set(raw.map(month))).sort(function(a,b){ return a-b; });
+    state.months = state.year === 'ALL' ? null : defaultMonths(state.year);
+    if(!BOOKS.some(function(b){ return b.key === state.book; })) state.book = 'ALL';
+    document.getElementById('monthGroup').hidden = state.year === 'ALL';   // 전체 연도에서는 월 대신 연도 구분선으로 표시
+    applyHeader(state.year === 'ALL' ? DEF_YEAR : state.year);
+  }
+  buildYearLists();
 
   function chipBtn(label, active, onClick){
     var b = document.createElement('button');
@@ -1978,6 +2011,22 @@ function startApp(){
       el.appendChild(chipBtn(it.label, state[key] === it.key, function(){ state[key] = it.key; renderChips(el, items, key); renderList(); }));
     });
   }
+  // 연도: 곡이 있는 연도만 버튼으로 (두 해 이상이면 '전체'도 표시)
+  var yearEl = document.getElementById('yearChips');
+  function renderYears(){
+    yearEl.innerHTML = '';
+    var items = (YEARS.length > 1 ? [{key:'ALL', label:'전체'}] : []).concat(YEARS.map(function(y){ return {key:y, label:y + '년'}; }));
+    items.forEach(function(it){
+      yearEl.appendChild(chipBtn(it.label, state.year === it.key, function(){
+        if(state.year === it.key) return;
+        state.year = it.key; buildYearLists();
+        renderYears(); renderMonths(); renderBooks(); renderList();
+        document.body.style.zoom = ''; fitWidth();
+        if(document.getElementById('next-song')) goNext(); else window.scrollTo(0, 0);
+      }));
+    });
+  }
+  renderYears();
   var monthEl = document.getElementById('monthChips');
   function renderMonths(){
     monthEl.innerHTML = '';
@@ -2020,7 +2069,7 @@ function startApp(){
   }
 
   function renderList(){
-    listEl.innerHTML = ''; var shown = 0;
+    listEl.innerHTML = ''; var shown = 0, lastY = '';
     raw.forEach(function(song){
       if(state.q && (song.title + ' ' + song.book + ' ' + song.season).toLowerCase().indexOf(state.q.toLowerCase()) === -1) return;
       if(state.months !== null && state.months.indexOf(month(song)) === -1) return;
@@ -2038,6 +2087,10 @@ function startApp(){
       var noteParts = Object.keys(pnotes).filter(function(p){ return state.part === 'ALL' || state.part === p; });
       if(!full.length && !normal.length && !messiah.length && !noteParts.length) return;
       shown++;
+      if(state.year === 'ALL' && yr(song) !== lastY){
+        lastY = yr(song);
+        var yd = document.createElement('div'); yd.className = 'year-div'; yd.textContent = lastY + '년'; listEl.appendChild(yd);
+      }
 
       var card = document.createElement('article'); card.className = 'card';
       if(song.date === NEXT_DATE){
@@ -2090,7 +2143,7 @@ function startApp(){
 
       if(messiah.length){
         var mr = document.createElement('div'); mr.className = 'messiah-row';
-        var ml = document.createElement('span'); ml.className = 'm-label'; ml.textContent = '2025 메시아 공연';
+        var ml = document.createElement('span'); ml.className = 'm-label'; ml.textContent = messiah[0].group || '2025 메시아 공연';
         mr.appendChild(ml);
         messiah.forEach(function(l){ mr.appendChild(pill(l, l.name)); });
         ll.appendChild(mr);
@@ -2099,7 +2152,7 @@ function startApp(){
       card.appendChild(ll); listEl.appendChild(card);
     });
     emptyEl.hidden = shown !== 0;
-    countEl.innerHTML = '<strong>' + shown + '곡</strong> 표시 중 (전체 ' + raw.length + '곡)';
+    countEl.innerHTML = '<strong>' + shown + '곡</strong> 표시 중 (' + (state.year === 'ALL' ? '전체 연도 ' : state.year + '년 전체 ') + raw.length + '곡)';
   }
   renderList();
 
@@ -2116,7 +2169,7 @@ function startApp(){
 
   // 가로 폭: 11월 22일 곡의 제목 줄이 한 줄에 들어가는 폭에 맞춤 (기기 글꼴 기준으로 실측)
   function fitWidth(){
-    var ref = raw.filter(function(s){ return s.date === (SET.widthRef || '2026-11-22'); })[0];
+    var ref = ALLSONGS.filter(function(s){ return s.date === (SET.widthRef || '2026-11-22'); })[0];
     if(!ref){ ref = raw.filter(function(s){ return !s.season; }).sort(function(a,b){ return (b.title + b.book).length - (a.title + a.book).length; })[0]; }
     if(!ref) return;
     var m = document.createElement('div');

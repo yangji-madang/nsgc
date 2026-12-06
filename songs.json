@@ -6,7 +6,15 @@
   "subUrl": "https://buly.kr/Gkv8sMl",
   "year": 2026,
   "importFrom": "2026-08-02",
-  "widthRef": "2026-11-22"
+  "widthRef": "2026-11-22",
+  "years": {
+   "2026": {
+    "title": "2026년 시온찬양대 찬양곡목",
+    "subLabel": "2026년 주일 찬양보기",
+    "subUrl": "https://buly.kr/Gkv8sMl",
+    "importFrom": "2026-08-02"
+   }
+  }
  },
  "songs": [
   {
