@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-08T09:04:44.103Z",
+ "updated": "2026-12-08T10:09:20.161Z",
  "settings": {
   "title": "2026년 시온찬양대 찬양곡목",
   "subLabel": "2026년 주일 찬양보기",
@@ -1642,13 +1642,13 @@
     }
    ],
    "note": "* 가사 다름. 음성 없음",
-   "manual": true,
    "ref": {
-    "text": "[2025.12.28. 주일 찬양영상]",
+    "text": "'25.12.28.주일찬양 [유튜브]",
     "urls": [
      "https://youtu.be/I6Ihwt45U18?si=EKrGJrNyhsWrwoPC"
     ]
-   }
+   },
+   "manual": true
   },
   {
    "date": "2026-12-31",
@@ -1723,13 +1723,13 @@
      "url": "https://naver.me/x0O9vlfC"
     }
    ],
-   "manual": true,
    "ref": {
-    "text": "[2026.8.30. 주일 찬양영상]",
+    "text": "'26.8.30.주일찬양 [유튜브]",
     "urls": [
      "https://youtu.be/jhCnTACJ2ZM?si=4B8khkTocyR5796a"
     ]
-   }
+   },
+   "manual": true
   },
   {
    "date": "2027-01-03",
