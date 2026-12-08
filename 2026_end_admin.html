@@ -71,6 +71,26 @@ td button{font-size:12px;padding:0 7px}
 .card input[type=checkbox]{width:auto}
 input[type=color]{height:36px;padding:2px}
 .note{font-size:13px;color:#6d5b64;margin:6px 0}
+/* 휴대폰 : 표를 단말기 폭에 맞춤 (좌우로 끌지 않음) */
+@media screen and (max-width:640px){
+.page{max-width:none}
+section{padding:8px 6px}
+.tw{max-height:75vh;overflow:auto}
+table{font-size:13px}
+th,td{white-space:normal;padding:4px 3px;word-break:keep-all;overflow-wrap:anywhere}
+td.l,td.t{min-width:0;max-width:none}
+th:first-child,td:first-child{max-width:34vw}
+/* 칸이 많은 참가팀 현황은 팀별 카드로 표시 */
+.tw.wide{border:0;max-height:none;overflow:visible}
+.wide table,.wide tbody,.wide tr,.wide td{display:block;width:100%}
+.wide thead{display:none}
+.wide tr{border:1px solid #d6c8cd;border-radius:10px;overflow:hidden;margin-bottom:8px;background:#fff}
+.wide td,.wide td:first-child{position:static;display:flex;gap:8px;max-width:none;text-align:left;border:0;border-bottom:1px solid #eee3e6;font-size:14px;white-space:normal}
+.wide td:last-child{border-bottom:0}
+.wide td:first-child{display:block;background:#f3e4e6;color:#5a1526;font-size:15px;white-space:pre-wrap}
+.wide td:not(:first-child)::before{content:attr(data-l);flex:0 0 70px;color:#8a6b75;font-weight:700;white-space:nowrap;font-size:13px}
+.wide td>span{flex:1;min-width:0;white-space:pre-wrap}
+}
 @media print{@page{size:A4 landscape;margin:8mm}body,.page{background:#fff}.page{max-width:none;min-height:0}.top a,.top button,nav,.tools,td.act,th.act{display:none}.tw{max-height:none;overflow:visible;border:0}th,td,th:first-child,td:first-child{position:static;border:1px solid #999;white-space:normal;font-size:11px;padding:3px 4px}td.l,td.t{min-width:0;white-space:pre-wrap}thead{display:table-header-group}tr{break-inside:avoid}}
 </style>
 </head>
@@ -170,7 +190,7 @@ const when = (iso) => { const t = kst(iso); return t.mo + '.' + t.d + '. ' + Str
 const mkey = (m) => m.part + '|' + m.name;
 const uniq = (apps) => new Set(apps.reduce((s, a) => s.concat(a.members.map(mkey)), [])).size;
 const table = (head, rows, empty) => rows.length
-  ? '<div class="tw"><table><thead><tr>' + head.map((h) => '<th' + (h === '삭제' ? ' class="act"' : '') + '>' + h + '</th>').join('') + '</tr></thead><tbody>' + rows.join('') + '</tbody></table></div>'
+  ? '<div class="tw' + (head.length >= 7 ? ' wide' : '') + '"><table><thead><tr>' + head.map((h) => '<th' + (h === '삭제' ? ' class="act"' : '') + '>' + h + '</th>').join('') + '</tr></thead><tbody>' + rows.join('') + '</tbody></table></div>'
   : '<div class="empty">' + (empty || '아직 신청한 팀이 없습니다.') + '</div>';
 const td = (v, c) => '<td' + (c ? ' class="' + c + '"' : '') + '>' + v + '</td>';
 const tools = (extra) => '<div class="tools">' + (extra || '') + '<button type="button" data-do="reload">새로고침</button><button type="button" data-do="print">인쇄</button><button type="button" data-do="csv">엑셀(CSV) 저장</button></div>';
@@ -266,10 +286,21 @@ const VIEWS = [
   },
   () => '<p class="note">바꾸지 않은 항목은 기본 모양으로 보입니다.</p>' + styleCards() + '<div class="tools"><button type="button" class="pri" data-do="styles">저장</button><button type="button" data-do="reset">기본값으로 되돌리기</button></div>'
 ];
+function label() {
+  document.querySelectorAll('.tw.wide table').forEach((t) => {
+    const h = Array.from(t.querySelectorAll('th')).map((x) => x.textContent);
+    t.querySelectorAll('tbody tr').forEach((tr) => Array.from(tr.children).forEach((c, i) => {
+      if (!i) return;
+      c.dataset.l = h[i];
+      const sp = document.createElement('span'); while (c.firstChild) sp.appendChild(c.firstChild); c.appendChild(sp);
+    }));
+  });
+}
 function draw() {
   $('#sum').innerHTML = '<div><b>' + D.apps.length + '</b>참가팀</div><div><b>' + uniq(D.apps) + '</b>참가 대원(중복 제외)</div><div><b>' + memberRows().filter((m) => m.list.length > 1).length + '</b>2팀 이상 대원</div>';
   $('#nav').innerHTML = TABS.map((t, i) => '<button type="button" data-t="' + i + '"' + (i === tab ? ' class="on"' : '') + '>' + t + '</button>').join('');
   $('#view').innerHTML = '<h2>' + TABS[tab] + '</h2>' + VIEWS[tab]();
+  label();
 }
 function csv() {
   let rows;
