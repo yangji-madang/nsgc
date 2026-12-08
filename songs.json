@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-08T08:55:06.929Z",
+ "updated": "2026-12-08T08:58:54.496Z",
  "settings": {
   "title": "2026년 시온찬양대 찬양곡목",
   "subLabel": "2026년 주일 찬양보기",
@@ -1733,7 +1733,7 @@
   },
   {
    "date": "2027-01-17",
-   "season": "",
+   "season": "신년주일",
    "book": "시온4",
    "page": "43",
    "title": "나는 주를 섬기는 것에",
@@ -1744,49 +1744,9 @@
      "url": "https://buly.kr/6tdAfYb"
     },
     {
-     "part": "Sop",
-     "type": "youtube",
-     "url": "https://youtu.be/qtUjDIdknzM?si=9ELiAMCKNCcLnh0v"
-    },
-    {
-     "part": "Alt",
-     "type": "youtube",
-     "url": "https://youtu.be/As7ueupg8e4?si=_7A1A-ttTngJlu7R"
-    },
-    {
-     "part": "Ten",
-     "type": "youtube",
-     "url": "https://youtu.be/B-gr_YmwLRI?si=_BZDgv4lgukhKbEy"
-    },
-    {
-     "part": "Bas",
-     "type": "youtube",
-     "url": "https://youtu.be/PyftpPLZVJ4?si=twFEv4hwd-vE9-Ro"
-    },
-    {
      "part": "All",
      "type": "mp3",
      "url": "https://1drv.ms/u/c/619d880fa7b6f451/IQCYz0-lhtxzRbDHGPvlyQSGARufxP8g-KM3M13civ_32fU?e=zfNJsy"
-    },
-    {
-     "part": "Sop",
-     "type": "mp3",
-     "url": "https://1drv.ms/u/c/619d880fa7b6f451/IQD9oNcDVOd5R5xPewz7eDG5AR7N40kgvMaKoBaefzfqTZg?e=TyPH75"
-    },
-    {
-     "part": "Alt",
-     "type": "mp3",
-     "url": "https://1drv.ms/u/c/619d880fa7b6f451/IQCdGX9h2BfJTYx8WX4yafXAAR7QXqyggLHgo5NWDWGSHVo?e=rB7pSd"
-    },
-    {
-     "part": "Ten",
-     "type": "mp3",
-     "url": "https://1drv.ms/u/c/619d880fa7b6f451/IQBbFO2VF46OSJYB07HVRpLCAQh7kVIzY3F3K9Mr1GP1IAs?e=I7rcoV"
-    },
-    {
-     "part": "Bas",
-     "type": "mp3",
-     "url": "https://1drv.ms/u/c/619d880fa7b6f451/IQC3VW1GrvP2TITdAhpH7VRPAdHvl9azh7F7z9ngSsAi0Xg?e=dn6JCq"
     },
     {
      "part": "All",
@@ -1795,8 +1755,28 @@
     },
     {
      "part": "Sop",
+     "type": "youtube",
+     "url": "https://youtu.be/qtUjDIdknzM?si=9ELiAMCKNCcLnh0v"
+    },
+    {
+     "part": "Sop",
+     "type": "mp3",
+     "url": "https://1drv.ms/u/c/619d880fa7b6f451/IQD9oNcDVOd5R5xPewz7eDG5AR7N40kgvMaKoBaefzfqTZg?e=TyPH75"
+    },
+    {
+     "part": "Sop",
      "type": "mp4",
      "url": "https://1drv.ms/v/c/619d880fa7b6f451/IQDsxMUUseBgRolGO426ZLaUAcDeQVcbgpRWrDfDT8otzxM?e=YSNrRY"
+    },
+    {
+     "part": "Alt",
+     "type": "youtube",
+     "url": "https://youtu.be/As7ueupg8e4?si=_7A1A-ttTngJlu7R"
+    },
+    {
+     "part": "Alt",
+     "type": "mp3",
+     "url": "https://1drv.ms/u/c/619d880fa7b6f451/IQCdGX9h2BfJTYx8WX4yafXAAR7QXqyggLHgo5NWDWGSHVo?e=rB7pSd"
     },
     {
      "part": "Alt",
@@ -1805,15 +1785,36 @@
     },
     {
      "part": "Ten",
+     "type": "youtube",
+     "url": "https://youtu.be/B-gr_YmwLRI?si=_BZDgv4lgukhKbEy"
+    },
+    {
+     "part": "Ten",
+     "type": "mp3",
+     "url": "https://1drv.ms/u/c/619d880fa7b6f451/IQBbFO2VF46OSJYB07HVRpLCAQh7kVIzY3F3K9Mr1GP1IAs?e=I7rcoV"
+    },
+    {
+     "part": "Ten",
      "type": "mp4",
      "url": "https://1drv.ms/v/c/619d880fa7b6f451/IQBLvYL1qT64S6UtgUVibiEpASiCJxwxpOeAfAeoDd2N274?e=VR0Xex"
+    },
+    {
+     "part": "Bas",
+     "type": "youtube",
+     "url": "https://youtu.be/PyftpPLZVJ4?si=twFEv4hwd-vE9-Ro"
+    },
+    {
+     "part": "Bas",
+     "type": "mp3",
+     "url": "https://1drv.ms/u/c/619d880fa7b6f451/IQC3VW1GrvP2TITdAhpH7VRPAdHvl9azh7F7z9ngSsAi0Xg?e=dn6JCq"
     },
     {
      "part": "Bas",
      "type": "mp4",
      "url": "https://1drv.ms/v/c/619d880fa7b6f451/IQCtS5hblqktQJNxfAjXX3gZAYVEfmcR5Jk7T6Y6fu_KTpE?e=IOmuhR"
     }
-   ]
+   ],
+   "manual": true
   },
   {
    "date": "2027-01-24",
