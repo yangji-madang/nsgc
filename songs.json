@@ -1130,13 +1130,13 @@
      "url": "https://naver.me/xIFCpyt3"
     }
    ],
-   "refs": [
-    {
-     "label": "온누리교회 합창 실",
-     "url": "https://www.youtube.com/watch?v=T6mUZK1OItw&list=RDMMT6mUZK1OItw&start_radio=1"
-    }
-   ],
-   "manual": true
+   "manual": true,
+   "ref": {
+    "text": "[온누리교회 합창 실]",
+    "urls": [
+     "https://www.youtube.com/watch?v=T6mUZK1OItw&list=RDMMT6mUZK1OItw&start_radio=1"
+    ]
+   }
   },
   {
    "date": "2026-11-15",
@@ -1642,13 +1642,13 @@
     }
    ],
    "note": "* 가사 다름. 음성 없음",
-   "refs": [
-    {
-     "label": "2025.12.28. 주일 찬양영상",
-     "url": "https://youtu.be/I6Ihwt45U18?si=EKrGJrNyhsWrwoPC"
-    }
-   ],
-   "manual": true
+   "manual": true,
+   "ref": {
+    "text": "[2025.12.28. 주일 찬양영상]",
+    "urls": [
+     "https://youtu.be/I6Ihwt45U18?si=EKrGJrNyhsWrwoPC"
+    ]
+   }
   },
   {
    "date": "2026-12-31",
@@ -1723,13 +1723,13 @@
      "url": "https://naver.me/x0O9vlfC"
     }
    ],
-   "refs": [
-    {
-     "label": "2026.8.30. 주일 찬양영상",
-     "url": "https://youtu.be/jhCnTACJ2ZM?si=4B8khkTocyR5796a"
-    }
-   ],
-   "manual": true
+   "manual": true,
+   "ref": {
+    "text": "[2026.8.30. 주일 찬양영상]",
+    "urls": [
+     "https://youtu.be/jhCnTACJ2ZM?si=4B8khkTocyR5796a"
+    ]
+   }
   },
   {
    "date": "2027-01-03",

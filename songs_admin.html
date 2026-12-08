@@ -99,6 +99,15 @@ tr.next td.date::after{content:" 이번 주일";font-size:11px;background:#ffff0
 .rf{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr) 30px;gap:5px;margin-bottom:4px;align-items:center}
 .rf input{border:1px solid var(--line-strong);border-radius:7px;padding:4px 8px;min-width:0;width:100%;background:#fff;font-size:13px}
 .rf input.badurl{border-color:var(--warn);background:var(--warn-bg)}
+#fRef{width:100%;border:1px solid var(--line-strong);border-radius:7px;padding:5px 8px;background:#fff;resize:vertical;min-height:38px;white-space:pre-wrap}
+.ru{display:grid;grid-template-columns:minmax(70px,auto) minmax(0,1fr);gap:6px;align-items:center;margin-top:4px}
+.ru b{font-size:12.5px;white-space:nowrap;color:var(--navy)}
+.ru input{border:1px solid var(--line-strong);border-radius:7px;padding:4px 8px;min-width:0;width:100%;background:#fff;font-size:13px}
+.ru input.badurl{border-color:var(--warn);background:var(--warn-bg)} .ru input.empty{border-color:var(--bad)}
+.ref-prev{margin-top:6px;padding:5px 8px;border-radius:7px;background:#f6f7fb;font-size:13px;font-weight:700;white-space:pre-wrap;line-height:1.7}
+.ref-prev .pl{display:inline-block;border-radius:999px;padding:0 7px;color:#fff;font-size:12px;margin:0 1px}
+.ref-prev .pl.y{background:var(--t-youtube)} .ref-prev .pl.m{background:var(--t-mp3)} .ref-prev .pl.v{background:var(--t-mp4)} .ref-prev .pl.t{background:none;color:var(--navy);text-decoration:underline;padding:0}
+.ref-prev .pl.no{background:none;color:var(--bad);padding:0}
 .dlg-foot{display:flex;gap:8px;justify-content:flex-end;margin-top:14px;flex-wrap:wrap}
 .dlg-foot .left{margin-right:auto}
 .hint{font-size:12px;color:var(--ink-faint)}
@@ -282,9 +291,10 @@ tr.next td.date::after{content:" 이번 주일";font-size:11px;background:#ffff0
     </div>
 
     <div class="sec">
-      <h3>참고 영상 <small>파트와 무관하게 이 날짜에 함께 볼 영상 · 보기 페이지에는 표시 글자에 링크가 걸립니다</small><button class="btn small" id="rfAdd" type="button" style="margin-left:auto">+ 추가</button></h3>
-      <div class="rf hint" style="margin-bottom:2px"><span>표시 글자</span><span>링크 URL</span><span></span></div>
-      <div id="rfList"></div>
+      <h3>참고영상 <small>보기 페이지 Bas. 아래에 한 줄로 표시 · 링크를 걸 글자를 [ ]로 감싸세요</small></h3>
+      <textarea id="fRef" rows="2" placeholder="'25.12.28. 찬양  [유튜브] [mp3]  [동영상]"></textarea>
+      <div id="refUrls"></div>
+      <div class="ref-prev" id="refPrev" hidden></div>
     </div>
 
     <p class="err" id="dlgErr" hidden></p>
@@ -392,7 +402,13 @@ function runChecks(songs){
       else seen[l.url]=lab;
       (byUrl[l.url]=byUrl[l.url]||[]).push({s,lab});
     });
-    (s.refs||[]).forEach(r=>{ if(!/^https?:\/\/\S+\.\S+/.test(r.url||'')) issues.push({date:s.date,level:'bad',msg:`주소 형식 오류 · 참고영상 「${r.label||''}」: ${r.url||'(빈 값)'}`}); });
+    const rf=refOf(s);
+    if(rf){ const labs=refLabels(rf.text);
+      labs.forEach((l,k)=>{const u=(rf.urls[k]||'').trim();
+        if(!u) issues.push({date:s.date,level:'warn',msg:`참고영상 [${l}]에 링크 주소가 없습니다`});
+        else if(!/^https?:\/\/\S+\.\S+/.test(u)) issues.push({date:s.date,level:'bad',msg:`주소 형식 오류 · 참고영상 [${l}]: ${u}`});});
+      if(!labs.length) issues.push({date:s.date,level:'info',msg:'참고영상 문구에 [ ]로 감싼 링크 글자가 없습니다'});
+    }
     const sp=split(s);
     if(!sp.fullUrl){
       PARTS.forEach(([p])=>{
@@ -452,7 +468,7 @@ function renderList(){
     tr.innerHTML=`<td class="date">${md2(s.date)}${s.season?` <span class="season">(${esc(s.season)})</span>`:''}</td>
       <td class="title">${esc(s.title)}${s.note?`<span class="note">${esc(s.note).replace(/\n/g,'<br>')}</span>`:''}</td>
       <td class="book">${esc(s.book)}${s.page?' · p.'+esc(s.page):''}</td>
-      <td class="dotscol"><span class="dots">${dots}</span>${sp.ex.length?` <span class="badge info">+${sp.ex.length}</span>`:''}${sp.msV||sp.msA?' <span class="badge info">메시아</span>':''}${(s.refs||[]).length?` <span class="badge info">참고 ${s.refs.length}</span>`:''}</td>
+      <td class="dotscol"><span class="dots">${dots}</span>${sp.ex.length?` <span class="badge info">+${sp.ex.length}</span>`:''}${sp.msV||sp.msA?' <span class="badge info">메시아</span>':''}${refOf(s)?` <span class="badge info">참고 ${refLabels(refOf(s).text).length}</span>`:''}</td>
       <td>${st}${s.manual?' <span class="badge info" title="관리페이지에서 직접 수정한 곡 — 엑셀 올리기 때 기본 제외">직접수정</span>':''}</td>
       <td class="act"><button class="btn small" data-a="edit" data-i="${i}">편집</button> <button class="btn small copy" data-a="copy" data-i="${i}">복사</button></td>`;
     tb.appendChild(tr);
@@ -484,15 +500,30 @@ function renderChecks(){
 
 /* ---------- 편집 창 ---------- */
 let editing=null, isNew=false;
-function rfRow(r){
-  const d=document.createElement('div'); d.className='rf';
-  d.innerHTML=`<input class="l" placeholder="예: 2024 성가대 실황"><input class="u" placeholder="https://"><button class="btn small danger" type="button" title="삭제">×</button>`;
-  d.querySelector('.l').value=r.label||''; d.querySelector('.u').value=r.url||'';
-  const u=d.querySelector('.u'); const mark=()=>u.classList.toggle('badurl',!!u.value.trim()&&!/^https?:\/\//.test(u.value.trim()));
-  u.addEventListener('input',mark); mark();
-  d.querySelector('button').onclick=()=>d.remove();
-  $('#rfList').appendChild(d); return d;
+/* 참고영상 : ref{text, urls} · text 안의 [글자]마다 urls[순서] 링크 (예전 형식 refs[{label,url}]도 읽음) */
+const REF_RE=/\[([^\]\n]+)\]/g;
+function refOf(song){
+  if(song.ref&&song.ref.text&&song.ref.text.trim()) return {text:song.ref.text, urls:song.ref.urls||[]};
+  const old=(song.refs||[]).filter(r=>r&&r.url);
+  return old.length?{text:old.map(r=>`[${r.label||'영상 보기'}]`).join('  '), urls:old.map(r=>r.url)}:null;
 }
+const refLabels=t=>[...String(t||'').matchAll(REF_RE)].map(m=>m[1]);
+const refCls=l=>/유튜브|youtube/i.test(l)?'y':/mp3|음원/i.test(l)?'m':/동영상|mp4/i.test(l)?'v':'t';
+let refVals=[];
+function renderRefUrls(){
+  const box=$('#refUrls'), labs=refLabels($('#fRef').value);
+  $$('#refUrls input').forEach((x,i)=>{refVals[i]=x.value;});
+  box.innerHTML=labs.map((l,i)=>`<div class="ru"><b>[${esc(l)}] 링크</b><input data-k="${i}" placeholder="https://" value="${esc(refVals[i]||'')}"></div>`).join('');
+  markRef(); renderRefPrev();
+}
+function markRef(){ $$('#refUrls input').forEach(x=>{const v=x.value.trim(); x.classList.toggle('badurl',!!v&&!/^https?:\/\//.test(v)); x.classList.toggle('empty',!v);}); }
+function renderRefPrev(){
+  const t=$('#fRef').value.replace(/\s+$/,''), pv=$('#refPrev'); pv.hidden=!t; if(!t) return;
+  const urls=$$('#refUrls input').map(x=>x.value.trim()); let k=0;
+  pv.innerHTML='미리보기 : '+esc(t).replace(/\[([^\]\n]+)\]/g,(m,l)=>{const u=urls[k++]; return u?`<span class="pl ${refCls(l)}">${l}</span>`:`<span class="pl no" title="링크 주소 없음">${l}(링크 없음)</span>`;});
+}
+$('#fRef').addEventListener('input',renderRefUrls);
+$('#refUrls').addEventListener('input',e=>{const k=e.target.dataset.k; if(k!=null) refVals[+k]=e.target.value; markRef(); renderRefPrev();});
 function openDlg(song,asNew){
   editing=song; isNew=!!asNew||!DATA.songs.includes(song);
   $('#dlgTitle').textContent=isNew?`새 곡 추가 (${YEAR}년)`:`${yOf(song.date)}년 ${md(song.date)} 곡 편집`;
@@ -510,7 +541,7 @@ function openDlg(song,asNew){
   Object.entries(pn).forEach(([p,v])=>keep.push(`${PN[p]} 안내문 「${v}」`));
   $('#keepInfo').hidden=!keep.length;
   $('#keepInfo').textContent=keep.length?'그대로 유지되는 특수 항목: '+keep.join(' / '):'';
-  $('#rfList').innerHTML=''; (song.refs||[]).forEach(rfRow);
+  const rf=refOf(song); $('#fRef').value=rf?rf.text:''; refVals=rf?rf.urls.slice():[]; $('#refUrls').innerHTML=''; renderRefUrls();
   $('#dlgDel').hidden=isNew; $('#dlgErr').hidden=true;
   $('#dlg').hidden=false; markGrid(); setTimeout(()=>(isNew?$('#fDate'):$('#fTitle')).focus(),30);
 }
@@ -520,7 +551,6 @@ function markGrid(){
   ins.forEach(i=>{const v=i.value.trim(); i.classList.toggle('dup',!!v&&cnt[v]>1); i.classList.toggle('badurl',!!v&&!/^https?:\/\//.test(v));});
 }
 $('#lt').addEventListener('input',markGrid);
-$('#rfAdd').onclick=()=>rfRow({label:'',url:''}).querySelector('.l').focus();
 function closeDlg(){$('#dlg').hidden=true;editing=null;}
 $('#dlgCancel').onclick=closeDlg;
 $('#dlg').addEventListener('click',e=>{if(e.target.id==='dlg')closeDlg();});
@@ -543,11 +573,8 @@ $('#dlgOk').onclick=()=>{
   const pn=clone(editing.partNotes||{});
   const s={date,season:$('#fSeason').value.trim(),book:$('#fBook').value.trim(),page:$('#fPage').value.trim(),title,links};
   const note=$('#fNote').value.replace(/\s+$/,''); if(note) s.note=note;
-  const refs=[]; let refErr='';
-  $$('#rfList .rf').forEach(r=>{const l=r.querySelector('.l').value.trim(), u=r.querySelector('.u').value.trim();
-    if(!l&&!u) return; if(!u){refErr=`참고 영상 「${l}」의 링크 URL을 넣어 주세요.`;return;} refs.push({label:l||'영상 보기',url:u});});
-  if(refErr) return err(refErr);
-  if(refs.length) s.refs=refs;
+  const rt=$('#fRef').value.replace(/\s+$/,'');
+  if(rt.trim()) s.ref={text:rt, urls:$$('#refUrls input').map(x=>x.value.trim())};
   if(Object.keys(pn).length) s.partNotes=pn;
   s.manual=true;
   if(isNew) DATA.songs.push(s); else Object.keys(editing).forEach(k=>delete editing[k]), Object.assign(editing,s);
@@ -614,6 +641,7 @@ function parseWorkbook(buf){
 function mergeExcel(oldS,xs){ // 관리페이지에서만 넣은 항목(추가 버튼·안내문)은 유지
   const s=clone(xs); if(!oldS) return s;
   const pn=oldS.partNotes||{};
+  if(oldS.ref) s.ref=clone(oldS.ref);
   if(oldS.refs&&oldS.refs.length) s.refs=clone(oldS.refs);
   if(Object.keys(pn).length){ s.partNotes=clone(pn); s.links=s.links.filter(l=>!pn[l.part]); }
   (oldS.links||[]).forEach(l=>{ if(l.name&&PN[l.part]&&!s.links.some(x=>x.url===l.url)) s.links.push(clone(l)); });
@@ -786,6 +814,7 @@ function banner(cls,html,btns){const d=document.createElement('div');d.className
 function normalize(d){
   d=d||{}; d.settings=d.settings||{}; d.songs=Array.isArray(d.songs)?d.songs:[]; d.songs.forEach(s=>{s.links=s.links||[];}); sortSongs(d.songs);
   // 예전 형식(한 해짜리 설정) → 연도별 설정으로 옮김
+  d.songs.forEach(s=>{ if(s.refs&&!s.ref){ const r=refOf(s); if(r) s.ref=r; } delete s.refs; });   // 예전 참고영상 형식 → 새 형식
   const S=d.settings; S.years=S.years||{};
   const by=String(S.year||(d.songs[0]?d.songs[0].date.slice(0,4):''));
   if(by&&!S.years[by]&&(S.title||S.subLabel||S.subUrl)) S.years[by]={title:S.title||'',subLabel:S.subLabel||'',subUrl:S.subUrl||'',importFrom:S.importFrom||''};

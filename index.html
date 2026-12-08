@@ -139,10 +139,11 @@
   .title{font-size:15.5px; font-weight:700; line-height:1.3; margin:0; flex:1 1 auto; min-width:0; overflow-wrap:anywhere;}
   .meta{flex:none; font-size:15px; font-weight:600; color:var(--meta-ink); white-space:nowrap;}
 
-  .song-refs{display:flex; flex-wrap:wrap; align-items:baseline; gap:2px 8px; margin:-3px 0 7px; font-size:13px; line-height:1.4;}
-  .song-refs .ref-label{font-weight:800; color:var(--ink-soft);}
-  .song-refs a{color:var(--hl-ink); font-weight:700; text-decoration:underline; text-underline-offset:2px;}
-  .song-refs a::before{content:"▶ "; font-size:10px; text-decoration:none; display:inline-block; margin-right:2px;}
+  .ref-row{display:flex; align-items:baseline; gap:5px; margin-top:2px; padding:3px 0 1px; border-top:1px dashed var(--line);}
+  .ref-row .ref-label{flex:none; font-size:12.5px; font-weight:800; color:var(--ink-soft); letter-spacing:-.02em; white-space:nowrap;}
+  .ref-text{flex:1; min-width:0; font-size:13px; font-weight:700; color:var(--ink); line-height:1.75; white-space:pre-wrap; word-break:keep-all; overflow-wrap:anywhere;}
+  .ref-text .link-pill{margin:0 1px;}
+  .ref-link{color:var(--hl-ink); font-weight:800; text-decoration:underline; text-underline-offset:2px;}
   .song-note{margin:-3px 0 7px; font-size:13px; font-weight:700; color:var(--season-ink); white-space:pre-line; line-height:1.45;}
   .prep-note{font-size:13px; font-weight:700; color:var(--ink-faint); padding:2px 0;}
   .part-note{font-size:13px; font-weight:700; color:var(--ink-soft); padding:5px 0;}
@@ -2063,6 +2064,13 @@ function startApp(){
   var listEl = document.getElementById('list'), emptyEl = document.getElementById('emptyState'), countEl = document.getElementById('countRow');
   var partOrder = {All:0,Sop:1,Alt:2,Ten:3,Bas:4}, typeOrder = {youtube:0,mp3:1,mp4:2};
 
+  // 참고영상 데이터: 새 형식 ref{text,urls} / 예전 형식 refs[{label,url}]도 읽음
+  function refOf(song){
+    if(song.ref && song.ref.text && song.ref.text.trim()) return {text:song.ref.text.replace(/\s+$/,''), urls:song.ref.urls || []};
+    var old = (song.refs || []).filter(function(r){ return r && r.url; });
+    if(old.length) return {text: old.map(function(r){ return '[' + (r.label || '영상 보기') + ']'; }).join('  '), urls: old.map(function(r){ return r.url; })};
+    return null;
+  }
   function pill(l, text){
     var a = document.createElement('a'), m = TYPE_META[l.type];
     a.className = 'link-pill ' + m.cls; a.href = l.url; a.target = '_blank'; a.rel = 'noopener noreferrer';
@@ -2112,18 +2120,6 @@ function startApp(){
       if(metaText){ var me = document.createElement('span'); me.className = 'meta'; me.textContent = metaText; top.appendChild(me); }
       card.appendChild(top);
       if(song.note){ var nt = document.createElement('p'); nt.className = 'song-note'; nt.textContent = song.note; card.appendChild(nt); }
-      // 참고 영상: 파트와 무관하게, 표시 글자에 링크를 건 형태
-      var refs = (song.refs || []).filter(function(r){ return r && r.url; });
-      if(refs.length){
-        var rf = document.createElement('div'); rf.className = 'song-refs';
-        var rl = document.createElement('span'); rl.className = 'ref-label'; rl.textContent = '참고영상'; rf.appendChild(rl);
-        refs.forEach(function(r){
-          var a = document.createElement('a'); a.href = r.url; a.target = '_blank'; a.rel = 'noopener noreferrer';
-          a.textContent = r.label || '영상 보기'; rf.appendChild(a);
-        });
-        card.appendChild(rf);
-      }
-
       var ll = document.createElement('div'); ll.className = 'linklist';
 
       full.forEach(function(l){
@@ -2143,6 +2139,27 @@ function startApp(){
         if(pnotes[p]){ var pn = document.createElement('span'); pn.className = 'part-note'; pn.textContent = pnotes[p]; pg.appendChild(pn); }
         row.appendChild(tag); row.appendChild(pg); ll.appendChild(row);
       });
+
+      // 참고영상: Bas. 아래 한 줄. 문구 안의 [글자] 부분에 링크 (ref.text + ref.urls 순서대로)
+      var ref = refOf(song);
+      if(ref){
+        var rr = document.createElement('div'); rr.className = 'ref-row';
+        var rl = document.createElement('span'); rl.className = 'ref-label'; rl.textContent = '참고영상'; rr.appendChild(rl);
+        var rt = document.createElement('span'); rt.className = 'ref-text';
+        var re = /\[([^\]\n]+)\]/g, pos = 0, k = 0, m;
+        while((m = re.exec(ref.text))){
+          if(m.index > pos) rt.appendChild(document.createTextNode(ref.text.slice(pos, m.index)));
+          var u = (ref.urls[k++] || '').trim(), lab = m[1];
+          if(u){
+            var a = document.createElement('a'); a.href = u; a.target = '_blank'; a.rel = 'noopener noreferrer'; a.textContent = lab;
+            a.className = /유튜브|youtube/i.test(lab) ? 'link-pill type-youtube' : /mp3|음원/i.test(lab) ? 'link-pill type-mp3' : /동영상|mp4/i.test(lab) ? 'link-pill type-mp4' : 'ref-link';
+            rt.appendChild(a);
+          } else rt.appendChild(document.createTextNode(lab));
+          pos = re.lastIndex;
+        }
+        if(pos < ref.text.length) rt.appendChild(document.createTextNode(ref.text.slice(pos)));
+        rr.appendChild(rt); ll.appendChild(rr);
+      }
 
       if(messiah.length){
         var mr = document.createElement('div'); mr.className = 'messiah-row';
