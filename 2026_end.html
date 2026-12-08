@@ -42,7 +42,9 @@ header{text-align:center}
 .h-period{font-size:15px;color:#8f1d2c;font-weight:700;padding:4px 10px 0}
 main{padding:14px 14px 8px}
 .desc{list-style:none;background:#fbf3ea;border-left:4px solid #b8862f;border-radius:0 10px 10px 0;padding:10px 12px;font-size:14.5px;margin-bottom:16px}
-.desc li{position:relative;padding-left:15px}
+.desc li{position:relative;padding-left:15px;white-space:pre-wrap}
+.desc li.blank{height:.8em}
+.desc li.blank::before{content:none}
 .desc li::before{content:"◆";position:absolute;left:0;color:#8f1d2c;font-size:9px;top:.45em}
 .field{margin-bottom:15px}
 .lab{display:block;font-weight:800;font-size:17px;color:#8f1d2c;margin-bottom:5px}
@@ -197,6 +199,14 @@ function periodText(iso) {
   const t = kst(iso), ap = t.h < 12 ? '오전' : '오후', h = t.h % 12 || 12;
   return '~ ' + t.mo + '월 ' + t.d + '일(' + (t.w === '일' ? '주일' : t.w) + ') ' + ap + ' ' + h + '시' + (t.mi ? ' ' + t.mi + '분' : '');
 }
+const DEF_TEXT = {
+  title: '2026년 시온 송년회 참가 신청',
+  desc: '노래곡명, 참가자, 요청사항 등을 정확하게 기록해 주세요.\n두 명 이상의 팀인 경우 중복 신청되지 않도록 대표자께서만 신청해 주세요.'
+};
+function pageText(st) {
+  const t = (st || {}).text || {};
+  return { title: typeof t.title === 'string' && t.title.trim() ? t.title : DEF_TEXT.title, desc: typeof t.desc === 'string' ? t.desc : DEF_TEXT.desc };
+}
 
 let roster = [], picked = [], deadline = 0, skew = 0, timer = 0;
 const norm = (s) => String(s || '').normalize('NFC').replace(/\s+/g, '').toLowerCase();
@@ -221,6 +231,10 @@ async function load() {
   roster = r.roster || [];
   $('#userStyle').textContent = styleCss(r.styles);
   $('#period').textContent = periodText(r.deadline);
+  const tx = pageText(r.styles);
+  $('.h-title').textContent = tx.title; document.title = tx.title.replace(/\s*\n\s*/g, ' ');
+  const ul = $('.desc'); ul.textContent = ''; ul.hidden = !tx.desc.trim();
+  tx.desc.split('\n').forEach((line) => { const li = document.createElement('li'); li.textContent = line; if (!line.trim()) li.className = 'blank'; ul.appendChild(li); });
   const parts = Array.from(new Set(roster.map((m) => m.part))).sort(byPart);
   $('#selPart').innerHTML = '<option value="">파트 선택</option>' + parts.map((p) => '<option>' + esc(p) + '</option>').join('');
   fillNames(); render();

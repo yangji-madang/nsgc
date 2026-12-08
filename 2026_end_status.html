@@ -144,6 +144,14 @@ function periodText(iso) {
   const t = kst(iso), ap = t.h < 12 ? '오전' : '오후', h = t.h % 12 || 12;
   return '~ ' + t.mo + '월 ' + t.d + '일(' + (t.w === '일' ? '주일' : t.w) + ') ' + ap + ' ' + h + '시' + (t.mi ? ' ' + t.mi + '분' : '');
 }
+const DEF_TEXT = {
+  title: '2026년 시온 송년회 참가 신청',
+  desc: '노래곡명, 참가자, 요청사항 등을 정확하게 기록해 주세요.\n두 명 이상의 팀인 경우 중복 신청되지 않도록 대표자께서만 신청해 주세요.'
+};
+function pageText(st) {
+  const t = (st || {}).text || {};
+  return { title: typeof t.title === 'string' && t.title.trim() ? t.title : DEF_TEXT.title, desc: typeof t.desc === 'string' ? t.desc : DEF_TEXT.desc };
+}
 
 const TABS = ['참가팀 현황', '유형별 현황', '노래별 현황', '대원별 참가현황'];
 const TEAMS = ['나혼자', '둘이서', '셋이상은 돼야'], GENRES = ['찬양', '일반노래', '악기연주', '기타'];
