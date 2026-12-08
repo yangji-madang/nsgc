@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-08T10:39:22.374Z",
+ "updated": "2026-12-08T11:11:17.703Z",
  "settings": {
   "title": "2026년 시온찬양대 찬양곡목",
   "subLabel": "2026년 주일 찬양보기",
@@ -2236,7 +2236,16 @@
      "type": "youtube",
      "url": "https://youtu.be/0wU7x-3c4ww?si=OD5h5AiZ63sLOD5R"
     }
-   ]
+   ],
+   "ref": {
+    "text": "2025 메시아공연 [유튜브] [mp3] [동영상]",
+    "urls": [
+     "https://youtu.be/cr4MULCdWH4",
+     "https://1drv.ms/u/c/619d880fa7b6f451/IQB3bpjJwJb5Sp8th70oQdMgAZVEj_PU2fpf8vEOW5Vswjg?e=wWfR6c",
+     "https://1drv.ms/v/c/619d880fa7b6f451/IQCvwQ3ifNEOSanphYayNseOAbn3QjjtpHW8_7yqGBKHlKs?e=s7LvDU"
+    ]
+   },
+   "manual": true
   }
  ]
 }
