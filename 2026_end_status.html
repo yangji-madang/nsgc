@@ -94,7 +94,8 @@ th:first-child,td:first-child{max-width:34vw}
 @media print{@page{size:A4 landscape;margin:8mm}body,.page{background:#fff}.page{max-width:none;min-height:0}.top a,.top button,nav,.tools,td.act,th.act{display:none}.tw{max-height:none;overflow:visible;border:0}th,td,th:first-child,td:first-child{position:static;border:1px solid #999;white-space:normal;font-size:11px;padding:3px 4px}td.l,td.t{min-width:0;white-space:pre-wrap}thead{display:table-header-group}tr{break-inside:avoid}}
 /* 번호, 제목 분리 */
 th.no,td.no{width:42px;min-width:42px;text-align:center!important}
-td.song{text-align:left;white-space:pre-wrap;min-width:260px;max-width:340px;font-weight:700}
+td.song{text-align:left;white-space:pre-wrap;overflow-wrap:anywhere;min-width:165px;max-width:200px;font-weight:700}
+@media screen and (min-width:641px){.team th:nth-child(2){width:200px}.team td.song{min-width:165px}}
 td.t{min-width:180px;max-width:300px}
 @media screen and (min-width:641px){
 .team th:nth-child(2),.team td:nth-child(2){position:sticky;left:42px;z-index:1}
