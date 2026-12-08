@@ -58,7 +58,7 @@ th:first-child,td:first-child{position:sticky;left:0;z-index:1;text-align:left}
 th:first-child{z-index:3}
 td:first-child{font-weight:700;background:#fdf8f6}
 td.l{text-align:left;white-space:pre-wrap;min-width:150px}
-td.t{text-align:left;white-space:pre-wrap;min-width:110px;max-width:190px}
+td.t{text-align:left;white-space:pre-wrap}
 tr.multi td{background:#fff3d6}
 td button{font-size:12px;padding:0 7px}
 .empty{padding:20px;text-align:center;color:#8a7a82}
@@ -94,9 +94,11 @@ th:first-child,td:first-child{max-width:34vw}
 @media print{@page{size:A4 landscape;margin:8mm}body,.page{background:#fff}.page{max-width:none;min-height:0}.top a,.top button,nav,.tools,td.act,th.act{display:none}.tw{max-height:none;overflow:visible;border:0}th,td,th:first-child,td:first-child{position:static;border:1px solid #999;white-space:normal;font-size:11px;padding:3px 4px}td.l,td.t{min-width:0;white-space:pre-wrap}thead{display:table-header-group}tr{break-inside:avoid}}
 /* 번호, 제목 분리 */
 th.no,td.no{width:42px;min-width:42px;text-align:center!important}
-td.song{text-align:left;white-space:pre-wrap;overflow-wrap:anywhere;min-width:165px;max-width:200px;font-weight:700}
-@media screen and (min-width:641px){.team th:nth-child(2){width:200px}.team td.song{min-width:165px}}
-td.t{min-width:180px;max-width:300px}
+td.song{text-align:left;font-weight:700}
+td.t{text-align:left}
+/* 제목 칸 : 가장 긴 제목에 맞추고, 상한(--songmax)을 넘으면 줄바꿈 */
+.st{width:max-content;max-width:var(--songmax,11em);white-space:pre-wrap;overflow-wrap:anywhere;text-align:left}
+@media screen and (min-width:641px){.team th:nth-child(2),td.song,td.t,.songs th:first-child{width:1%}}
 @media screen and (min-width:641px){
 .team th:nth-child(2),.team td:nth-child(2){position:sticky;left:42px;z-index:1}
 .team th:nth-child(2){z-index:3}
@@ -104,11 +106,11 @@ td.t{min-width:180px;max-width:300px}
 }
 @media screen and (max-width:640px){
 td.song{min-width:0;max-width:none}
-td.t{min-width:120px}
 .wide tr{display:flex;flex-wrap:wrap}
 .wide td.no,.wide td:first-child{display:block;flex:0 0 42px;width:42px;min-width:0;background:#8f1d2c;color:#fff}
 .wide td.song{display:block;flex:1 1 0;width:auto;background:#f3e4e6;color:#5a1526;font-size:16px;white-space:pre-wrap}
 .wide td.song::before{content:none}
+.wide .st{width:auto;max-width:none}
 }
 @media print{td.song{min-width:0;max-width:none}th.no,td.no{width:auto;min-width:0}}
 </style>
@@ -203,7 +205,7 @@ const when = (iso) => { const t = kst(iso); return t.mo + '.' + t.d + '. ' + Str
 const mkey = (m) => m.part + '|' + m.name;
 const uniq = (apps) => new Set(apps.reduce((s, a) => s.concat(a.members.map(mkey)), [])).size;
 const table = (head, rows, empty) => rows.length
-  ? '<div class="tw' + (head.length >= 7 ? ' wide' : '') + (head[0] === '번호' ? ' team' : '') + '"><table><thead><tr>' + head.map((h) => '<th' + (h === '삭제' ? ' class="act"' : h === '번호' ? ' class="no"' : '') + '>' + h + '</th>').join('') + '</tr></thead><tbody>' + rows.join('') + '</tbody></table></div>'
+  ? '<div class="tw' + (head.length >= 7 ? ' wide' : '') + (head[0] === '번호' ? ' team' : head[0] === '제목' ? ' songs' : '') + '"><table><thead><tr>' + head.map((h) => '<th' + (h === '삭제' ? ' class="act"' : h === '번호' ? ' class="no"' : '') + '>' + h + '</th>').join('') + '</tr></thead><tbody>' + rows.join('') + '</tbody></table></div>'
   : '<div class="empty">' + (empty || '아직 신청한 팀이 없습니다.') + '</div>';
 const td = (v, c) => '<td' + (c ? ' class="' + c + '"' : '') + '>' + v + '</td>';
 const tools = (extra) => '<div class="tools">' + (extra || '') + '<button type="button" data-do="reload">새로고침</button><button type="button" data-do="print">인쇄</button><button type="button" data-do="csv">엑셀(CSV) 저장</button></div>';
@@ -247,18 +249,25 @@ function crossRows() {
 }
 const VIEWS = [
   () => tools() + table(['번호', '제목', '참가자수', '참가자이름', '팀유형', '노래유형', '요청사항', '신청시각'],
-    D.apps.map((a, i) => '<tr>' + td(i + 1, 'no') + td(esc(a.title), 'song') + td(a.members.length) + td(nameLines(a), 'l') + td(esc(teamName(a.team))) + td(esc(gText(a))) + td(esc(a.request), 'l') + td(when(a.created_at)) + '</tr>')),
+    D.apps.map((a, i) => '<tr>' + td(i + 1, 'no') + td('<div class="st">' + esc(a.title) + '</div>', 'song') + td(a.members.length) + td(nameLines(a), 'l') + td(esc(teamName(a.team))) + td(esc(gText(a))) + td(esc(a.request), 'l') + td(when(a.created_at)) + '</tr>')),
   () => tools() + '<h2>팀 유형별</h2>' + typeTable('팀 유형', TEAMS, (a) => a.team) + '<h2>노래유형별</h2>' + typeTable('노래유형', GENRES, (a) => a.genre)
     + '<h2>팀 유형 × 노래유형 (팀 수)</h2>' + table(['팀 유형'].concat(GENRES, ['합계']), crossRows().map((r) => '<tr>' + r.map((v) => td(esc(v))).join('') + '</tr>')),
   () => tools() + table(['제목', '신청 팀 수', '노래유형', '참가자'],
-    songRows().map((s) => '<tr' + (s.list.length > 1 ? ' class="multi"' : '') + '>' + td(esc(s.title), 't') + td(s.list.length) + td(esc(Array.from(new Set(s.list.map(gText))).join(', '))) + td(s.list.map(nameLines).join('\n\n'), 'l') + '</tr>'))
+    songRows().map((s) => '<tr' + (s.list.length > 1 ? ' class="multi"' : '') + '>' + td('<div class="st">' + esc(s.title) + '</div>', 't') + td(s.list.length) + td(esc(Array.from(new Set(s.list.map(gText))).join(', '))) + td(s.list.map(nameLines).join('\n\n'), 'l') + '</tr>'))
     + '<p class="note">같은 제목으로 2팀 이상 신청한 곡은 노란색으로 표시됩니다.</p>',
   () => tools('<label><input type="checkbox" id="om"' + (onlyMulti ? ' checked' : '') + '> 2팀 이상 참가자만 보기</label>') + table(['이름', '파트', '참가 팀 수', '참가 곡(팀유형)'],
     memberRows().filter((m) => !onlyMulti || m.list.length > 1).map((m) => '<tr' + (m.list.length > 1 ? ' class="multi"' : '') + '>' + td(esc(m.name)) + td(esc(m.part)) + td(m.list.length) + td(m.list.map((a) => esc(a.title.replace(/\s*\n\s*/g, ' ') + ' (' + teamName(a.team) + ')')).join('\n'), 'l') + '</tr>'),
     onlyMulti ? '2팀 이상 참가하는 대원이 없습니다.' : '') + '<p class="note">2팀 이상 참가하는 대원은 노란색으로 표시됩니다.</p>',
   () => tools() + partTable()
 ];
+const LONGEST_TITLE = '10월의 어느 멋진 날에';
 function label() {
+  const cell = document.querySelector('td.song, td.t');
+  if (cell) {
+    const cs = getComputedStyle(cell), cv = document.createElement('canvas').getContext('2d');
+    cv.font = '700 ' + cs.fontSize + ' ' + cs.fontFamily;
+    document.documentElement.style.setProperty('--songmax', Math.ceil(cv.measureText(LONGEST_TITLE).width) + 2 + 'px');
+  }
   document.querySelectorAll('.tw.wide table').forEach((t) => {
     const h = Array.from(t.querySelectorAll('th')).map((x) => x.textContent);
     t.querySelectorAll('tbody tr').forEach((tr) => Array.from(tr.children).forEach((c, i) => {
