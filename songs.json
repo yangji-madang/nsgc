@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-08T10:09:20.161Z",
+ "updated": "2026-12-08T10:39:22.374Z",
  "settings": {
   "title": "2026년 시온찬양대 찬양곡목",
   "subLabel": "2026년 주일 찬양보기",
@@ -1744,49 +1744,9 @@
      "url": "https://buly.kr/GP5bVgC"
     },
     {
-     "part": "Sop",
-     "type": "youtube",
-     "url": "https://buly.kr/HHfOQ1r"
-    },
-    {
-     "part": "Alt",
-     "type": "youtube",
-     "url": "https://buly.kr/Gkv7TY5"
-    },
-    {
-     "part": "Ten",
-     "type": "youtube",
-     "url": "https://buly.kr/883zPdN"
-    },
-    {
-     "part": "Bas",
-     "type": "youtube",
-     "url": "https://buly.kr/1RHC8WI"
-    },
-    {
      "part": "All",
      "type": "mp3",
      "url": "https://1drv.ms/u/c/619d880fa7b6f451/IQA9Bii3Kj5CT4uSR4rRLi97ASaTU4df8dkjSZr7IBo6n_Q?e=EfyU03"
-    },
-    {
-     "part": "Sop",
-     "type": "mp3",
-     "url": "https://naver.me/FiPXhsd3"
-    },
-    {
-     "part": "Alt",
-     "type": "mp3",
-     "url": "https://naver.me/5RAxZqSf"
-    },
-    {
-     "part": "Ten",
-     "type": "mp3",
-     "url": "https://naver.me/5fduDyIJ"
-    },
-    {
-     "part": "Bas",
-     "type": "mp3",
-     "url": "https://naver.me/56XkwFxv"
     },
     {
      "part": "All",
@@ -1795,8 +1755,28 @@
     },
     {
      "part": "Sop",
+     "type": "youtube",
+     "url": "https://buly.kr/HHfOQ1r"
+    },
+    {
+     "part": "Sop",
+     "type": "mp3",
+     "url": "https://naver.me/FiPXhsd3"
+    },
+    {
+     "part": "Sop",
      "type": "mp4",
      "url": "https://naver.me/GcAy3hfc"
+    },
+    {
+     "part": "Alt",
+     "type": "youtube",
+     "url": "https://buly.kr/Gkv7TY5"
+    },
+    {
+     "part": "Alt",
+     "type": "mp3",
+     "url": "https://naver.me/5RAxZqSf"
     },
     {
      "part": "Alt",
@@ -1805,8 +1785,28 @@
     },
     {
      "part": "Ten",
+     "type": "youtube",
+     "url": "https://buly.kr/883zPdN"
+    },
+    {
+     "part": "Ten",
+     "type": "mp3",
+     "url": "https://naver.me/5fduDyIJ"
+    },
+    {
+     "part": "Ten",
      "type": "mp4",
      "url": "https://naver.me/GXFbdlzC"
+    },
+    {
+     "part": "Bas",
+     "type": "youtube",
+     "url": "https://buly.kr/1RHC8WI"
+    },
+    {
+     "part": "Bas",
+     "type": "mp3",
+     "url": "https://naver.me/56XkwFxv"
     },
     {
      "part": "Bas",
@@ -1814,6 +1814,14 @@
      "url": "https://naver.me/FiPXhZdn"
     }
    ],
+   "ref": {
+    "text": "'26.11.15.추수감사찬양 [유튜브] [mp3] [동영상]",
+    "urls": [
+     "https://youtu.be/wWDO6x0EtDs",
+     "https://1drv.ms/u/c/619d880fa7b6f451/IQAuJSzmbGPVRZ4OdbmJJjOXAUecC7YSptrDa1P8HDbxGYk?e=SGYpD0",
+     "https://1drv.ms/v/c/619d880fa7b6f451/IQCqq2hbSm4ZTZ-GyZY8sT6EAS_h52oX-MsS1BK6ckJovP4?e=FVNgb7"
+    ]
+   },
    "manual": true
   },
   {
@@ -1984,6 +1992,12 @@
      "url": "https://1drv.ms/v/c/619d880fa7b6f451/IQCtS5hblqktQJNxfAjXX3gZAYVEfmcR5Jk7T6Y6fu_KTpE?e=IOmuhR"
     }
    ],
+   "ref": {
+    "text": "'26.1.18. 주일찬양 [유튜브]",
+    "urls": [
+     "https://1drv.ms/u/c/619d880fa7b6f451/IQAuJSzmbGPVRZ4OdbmJJjOXAUecC7YSptrDa1P8HDbxGYk?e=SGYpD0"
+    ]
+   },
    "manual": true
   },
   {
@@ -2026,7 +2040,14 @@
      "type": "youtube",
      "url": "https://buly.kr/6tdAg0d"
     }
-   ]
+   ],
+   "ref": {
+    "text": "'26.2.2. 주일찬양 [유튜브]",
+    "urls": [
+     "https://youtu.be/xi_K-iWs48s?si=f63OO9m7YzXLuPdE"
+    ]
+   },
+   "manual": true
   },
   {
    "date": "2027-02-07",
@@ -2084,7 +2105,14 @@
      "type": "youtube",
      "url": "https://buly.kr/2qZnjnU"
     }
-   ]
+   ],
+   "ref": {
+    "text": "'26.3.8. 주일찬양 [유튜브]",
+    "urls": [
+     "https://youtu.be/xi_K-iWs48s?si=f63OO9m7YzXLuPdE"
+    ]
+   },
+   "manual": true
   },
   {
    "date": "2027-03-07",
@@ -2126,7 +2154,14 @@
      "type": "youtube",
      "url": "https://youtu.be/Q6xhSNckmU0"
     }
-   ]
+   ],
+   "ref": {
+    "text": "'26.3.29. 주일찬양 [유튜브]",
+    "urls": [
+     "https://youtu.be/Br1k4_5Befw?si=a8mKoQ5mcnLmgroi"
+    ]
+   },
+   "manual": true
   },
   {
    "date": "2027-03-21",
@@ -2160,7 +2195,14 @@
      "type": "youtube",
      "url": "https://buly.kr/31UYiTt"
     }
-   ]
+   ],
+   "ref": {
+    "text": "'26.3.15. 주일찬양 [유튜브]",
+    "urls": [
+     "https://youtu.be/7LciCdoiGdo?si=i4vYrmbCMSf35PdN"
+    ]
+   },
+   "manual": true
   },
   {
    "date": "2027-03-28",
