@@ -92,6 +92,24 @@ th:first-child,td:first-child{max-width:34vw}
 .wide td>span{flex:1;min-width:0;white-space:pre-wrap}
 }
 @media print{@page{size:A4 landscape;margin:8mm}body,.page{background:#fff}.page{max-width:none;min-height:0}.top a,.top button,nav,.tools,td.act,th.act{display:none}.tw{max-height:none;overflow:visible;border:0}th,td,th:first-child,td:first-child{position:static;border:1px solid #999;white-space:normal;font-size:11px;padding:3px 4px}td.l,td.t{min-width:0;white-space:pre-wrap}thead{display:table-header-group}tr{break-inside:avoid}}
+/* 번호, 제목 분리 */
+th.no,td.no{width:42px;min-width:42px;text-align:center!important}
+td.song{text-align:left;white-space:pre-wrap;min-width:260px;max-width:340px;font-weight:700}
+td.t{min-width:180px;max-width:300px}
+@media screen and (min-width:641px){
+.team th:nth-child(2),.team td:nth-child(2){position:sticky;left:42px;z-index:1}
+.team th:nth-child(2){z-index:3}
+.team td:nth-child(2){background:#fdf8f6}
+}
+@media screen and (max-width:640px){
+td.song{min-width:0;max-width:none}
+td.t{min-width:120px}
+.wide tr{display:flex;flex-wrap:wrap}
+.wide td.no,.wide td:first-child{display:block;flex:0 0 42px;width:42px;min-width:0;background:#8f1d2c;color:#fff}
+.wide td.song{display:block;flex:1 1 0;width:auto;background:#f3e4e6;color:#5a1526;font-size:16px;white-space:pre-wrap}
+.wide td.song::before{content:none}
+}
+@media print{td.song{min-width:0;max-width:none}th.no,td.no{width:auto;min-width:0}}
 </style>
 </head>
 <body>
@@ -183,14 +201,15 @@ const TABS = ['참가팀 현황', '유형별 현황', '노래별 현황', '대�
 const TEAMS = ['나혼자', '둘이서', '셋이상은 돼야'], GENRES = ['찬양', '일반노래', '악기연주', '기타'];
 let pw = '', D = null, tab = 0, onlyMulti = false;
 try { pw = sessionStorage.getItem(PWK) || ''; } catch (e) { /* 무시 */ }
+const teamName = (t) => t === '셋이상은 돼야' ? '중창' : t;
 const gText = (a) => a.genre + (a.genre_etc ? '(' + a.genre_etc + ')' : '');
 const names = (a) => a.members.map((m) => m.name + '(' + m.part + ')').join(', ');
-const nameLines = (a) => a.members.map((m, i) => esc(m.name + '(' + m.part + ')') + (i < a.members.length - 1 ? ', ' : '')).join('');
+const nameLines = (a) => a.members.map((m) => esc(m.name + '(' + m.part + ')')).join('\n');
 const when = (iso) => { const t = kst(iso); return t.mo + '.' + t.d + '. ' + String(t.h).padStart(2, '0') + ':' + String(t.mi).padStart(2, '0'); };
 const mkey = (m) => m.part + '|' + m.name;
 const uniq = (apps) => new Set(apps.reduce((s, a) => s.concat(a.members.map(mkey)), [])).size;
 const table = (head, rows, empty) => rows.length
-  ? '<div class="tw' + (head.length >= 7 ? ' wide' : '') + '"><table><thead><tr>' + head.map((h) => '<th' + (h === '삭제' ? ' class="act"' : '') + '>' + h + '</th>').join('') + '</tr></thead><tbody>' + rows.join('') + '</tbody></table></div>'
+  ? '<div class="tw' + (head.length >= 7 ? ' wide' : '') + (head[0] === '번호' ? ' team' : '') + '"><table><thead><tr>' + head.map((h) => '<th' + (h === '삭제' ? ' class="act"' : h === '번호' ? ' class="no"' : '') + '>' + h + '</th>').join('') + '</tr></thead><tbody>' + rows.join('') + '</tbody></table></div>'
   : '<div class="empty">' + (empty || '아직 신청한 팀이 없습니다.') + '</div>';
 const td = (v, c) => '<td' + (c ? ' class="' + c + '"' : '') + '>' + v + '</td>';
 const tools = (extra) => '<div class="tools">' + (extra || '') + '<button type="button" data-do="reload">새로고침</button><button type="button" data-do="print">인쇄</button><button type="button" data-do="csv">엑셀(CSV) 저장</button></div>';
@@ -220,7 +239,7 @@ function partRows() {
   return parts.map((p) => {
     const list = joined.filter((m) => m.part === p).sort((a, b) => a.name.localeCompare(b.name, 'ko'));
     return { part: p, total: (D.roster || []).filter((m) => m.part === p).length, count: list.length,
-      times: list.reduce((n, m) => n + m.list.length, 0), names: list.map((m) => m.name + (m.list.length > 1 ? '(' + m.list.length + '팀)' : '')).join(', ') };
+      times: list.reduce((n, m) => n + m.list.length, 0), names: list.map((m) => m.name + (m.list.length > 1 ? '(' + m.list.length + '팀)' : '')).join('\n') };
   });
 }
 const rate = (n, d) => d ? Math.round(n / d * 100) + '%' : '-';
@@ -239,12 +258,12 @@ function songRows() {
 }
 function typeTable(first, keys, pick) {
   const total = D.apps.length;
-  const rows = keys.map((k) => { const l = D.apps.filter((a) => pick(a) === k); return '<tr>' + td(esc(k)) + td(l.length) + td(l.reduce((n, a) => n + a.members.length, 0)) + td(total ? Math.round(l.length / total * 100) + '%' : '0%') + '</tr>'; });
+  const rows = keys.map((k) => { const l = D.apps.filter((a) => pick(a) === k); return '<tr>' + td(esc(teamName(k))) + td(l.length) + td(l.reduce((n, a) => n + a.members.length, 0)) + td(total ? Math.round(l.length / total * 100) + '%' : '0%') + '</tr>'; });
   rows.push('<tr>' + td('합계') + td('<b>' + total + '</b>') + td('<b>' + D.apps.reduce((n, a) => n + a.members.length, 0) + '</b>') + td(total ? '100%' : '0%') + '</tr>');
   return table([first, '팀 수', '연인원', '팀 비율'], rows);
 }
 function crossRows() {
-  return TEAMS.map((t) => [t].concat(GENRES.map((g) => D.apps.filter((a) => a.team === t && a.genre === g).length), [D.apps.filter((a) => a.team === t).length]));
+  return TEAMS.map((t) => [teamName(t)].concat(GENRES.map((g) => D.apps.filter((a) => a.team === t && a.genre === g).length), [D.apps.filter((a) => a.team === t).length]));
 }
 function styleCards() {
   return STYLE_TARGETS.map((t) => {
@@ -259,15 +278,15 @@ function styleCards() {
   }).join('');
 }
 const VIEWS = [
-  () => tools() + table(['번호 / 제목', '참가자수', '참가자이름', '팀유형', '노래유형', '요청사항', '신청시각', '삭제'],
-    D.apps.map((a, i) => '<tr>' + td((i + 1) + '. ' + esc(a.title), 't') + td(a.members.length) + td(nameLines(a), 'l') + td(esc(a.team)) + td(esc(gText(a))) + td(esc(a.request), 'l') + td(when(a.created_at)) + td('<button type="button" data-del="' + a.id + '">삭제</button>', 'act') + '</tr>')),
+  () => tools() + table(['번호', '제목', '참가자수', '참가자이름', '팀유형', '노래유형', '요청사항', '신청시각', '삭제'],
+    D.apps.map((a, i) => '<tr>' + td(i + 1, 'no') + td(esc(a.title), 'song') + td(a.members.length) + td(nameLines(a), 'l') + td(esc(teamName(a.team))) + td(esc(gText(a))) + td(esc(a.request), 'l') + td(when(a.created_at)) + td('<button type="button" data-del="' + a.id + '">삭제</button>', 'act') + '</tr>')),
   () => tools() + '<h2>팀 유형별</h2>' + typeTable('팀 유형', TEAMS, (a) => a.team) + '<h2>노래유형별</h2>' + typeTable('노래유형', GENRES, (a) => a.genre)
     + '<h2>팀 유형 × 노래유형 (팀 수)</h2>' + table(['팀 유형'].concat(GENRES, ['합계']), crossRows().map((r) => '<tr>' + r.map((v) => td(esc(v))).join('') + '</tr>')),
   () => tools() + table(['제목', '신청 팀 수', '노래유형', '참가자'],
-    songRows().map((s) => '<tr' + (s.list.length > 1 ? ' class="multi"' : '') + '>' + td(esc(s.title), 't') + td(s.list.length) + td(esc(Array.from(new Set(s.list.map(gText))).join(', '))) + td(s.list.map((a) => esc(names(a))).join('\n'), 'l') + '</tr>'))
+    songRows().map((s) => '<tr' + (s.list.length > 1 ? ' class="multi"' : '') + '>' + td(esc(s.title), 't') + td(s.list.length) + td(esc(Array.from(new Set(s.list.map(gText))).join(', '))) + td(s.list.map(nameLines).join('\n\n'), 'l') + '</tr>'))
     + '<p class="note">같은 제목으로 2팀 이상 신청한 곡은 노란색으로 표시됩니다.</p>',
   () => tools('<label><input type="checkbox" id="om"' + (onlyMulti ? ' checked' : '') + '> 2팀 이상 참가자만 보기</label>') + table(['이름', '파트', '참가 팀 수', '참가 곡(팀유형)'],
-    memberRows().filter((m) => !onlyMulti || m.list.length > 1).map((m) => '<tr' + (m.list.length > 1 ? ' class="multi"' : '') + '>' + td(esc(m.name)) + td(esc(m.part)) + td(m.list.length) + td(m.list.map((a) => esc(a.title.replace(/\s*\n\s*/g, ' ') + ' (' + a.team + ')')).join('\n'), 'l') + '</tr>'),
+    memberRows().filter((m) => !onlyMulti || m.list.length > 1).map((m) => '<tr' + (m.list.length > 1 ? ' class="multi"' : '') + '>' + td(esc(m.name)) + td(esc(m.part)) + td(m.list.length) + td(m.list.map((a) => esc(a.title.replace(/\s*\n\s*/g, ' ') + ' (' + teamName(a.team) + ')')).join('\n'), 'l') + '</tr>'),
     onlyMulti ? '2팀 이상 참가하는 대원이 없습니다.' : '') + '<p class="note">2팀 이상 참가하는 대원은 노란색으로 표시됩니다.</p>',
   () => tools() + partTable(),
   () => {
@@ -290,7 +309,7 @@ function label() {
   document.querySelectorAll('.tw.wide table').forEach((t) => {
     const h = Array.from(t.querySelectorAll('th')).map((x) => x.textContent);
     t.querySelectorAll('tbody tr').forEach((tr) => Array.from(tr.children).forEach((c, i) => {
-      if (!i) return;
+      if (!i || c.classList.contains('song')) return;
       c.dataset.l = h[i];
       const sp = document.createElement('span'); while (c.firstChild) sp.appendChild(c.firstChild); c.appendChild(sp);
     }));
@@ -304,7 +323,7 @@ function draw() {
 }
 function csv() {
   let rows;
-  if (tab === 0) rows = [['번호', '제목', '참가자수', '참가자이름', '팀유형', '노래유형', '요청사항', '신청시각']].concat(D.apps.map((a, i) => [i + 1, a.title, a.members.length, names(a), a.team, gText(a), a.request, when(a.created_at)]));
+  if (tab === 0) rows = [['번호', '제목', '참가자수', '참가자이름', '팀유형', '노래유형', '요청사항', '신청시각']].concat(D.apps.map((a, i) => [i + 1, a.title, a.members.length, a.members.map((m) => m.name + '(' + m.part + ')').join('\n'), teamName(a.team), gText(a), a.request, when(a.created_at)]));
   else if (tab === 1) rows = [['팀 유형'].concat(GENRES, ['합계'])].concat(crossRows());
   else if (tab === 2) rows = [['제목', '신청 팀 수', '노래유형', '참가자']].concat(songRows().map((s) => [s.title, s.list.length, s.list.map(gText).join(', '), s.list.map(names).join(' / ')]));
   else if (tab === 4) rows = [['파트', '대원 수', '참가 대원', '참여율', '참가 연인원', '참가자 이름']].concat(partRows().map((r) => [r.part, r.total, r.count, rate(r.count, r.total), r.times, r.names]));
