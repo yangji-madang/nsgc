@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-08T19:34:31.012Z",
+ "updated": "2026-12-08T19:36:42.281Z",
  "settings": {
   "title": "2026년 시온찬양대 찬양곡목",
   "subLabel": "2026년 주일 찬양보기",
@@ -2012,7 +2012,14 @@
    "book": "시온3",
    "page": "1",
    "title": "거룩한 성",
-   "links": []
+   "links": [],
+   "ref": {
+    "text": "'26.2.1. 찬양영상 [유튜브]",
+    "urls": [
+     "https://youtu.be/9REP8Ph11HA?si=iUu8bwBN5KFdHvK6"
+    ]
+   },
+   "manual": true
   },
   {
    "date": "2027-01-31",
