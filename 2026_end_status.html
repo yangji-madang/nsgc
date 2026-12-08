@@ -153,7 +153,7 @@ function pageText(st) {
   return { title: typeof t.title === 'string' && t.title.trim() ? t.title : DEF_TEXT.title, desc: typeof t.desc === 'string' ? t.desc : DEF_TEXT.desc };
 }
 
-const TABS = ['참가팀 현황', '유형별 현황', '노래별 현황', '대원별 참가현황'];
+const TABS = ['참가팀 현황', '유형별 현황', '노래별 현황', '대원별 참가현황', '파트별 현황'];
 const TEAMS = ['나혼자', '둘이서', '셋이상은 돼야'], GENRES = ['찬양', '일반노래', '악기연주', '기타'];
 let D = null, tab = 0, onlyMulti = false;
 const gText = (a) => a.genre + (a.genre_etc ? '(' + a.genre_etc + ')' : '');
@@ -172,6 +172,24 @@ function memberRows() {
   const m = new Map();
   D.apps.forEach((a) => a.members.forEach((x) => { const k = mkey(x); if (!m.has(k)) m.set(k, { part: x.part, name: x.name, list: [] }); m.get(k).list.push(a); }));
   return Array.from(m.values()).sort((a, b) => b.list.length - a.list.length || byPart(a.part, b.part) || a.name.localeCompare(b.name, 'ko'));
+}
+function partRows() {
+  const joined = memberRows();
+  const parts = Array.from(new Set((D.roster || []).map((m) => m.part).concat(joined.map((m) => m.part)))).sort(byPart);
+  return parts.map((p) => {
+    const list = joined.filter((m) => m.part === p).sort((a, b) => a.name.localeCompare(b.name, 'ko'));
+    return { part: p, total: (D.roster || []).filter((m) => m.part === p).length, count: list.length,
+      times: list.reduce((n, m) => n + m.list.length, 0), names: list.map((m) => m.name + (m.list.length > 1 ? '(' + m.list.length + '팀)' : '')).join(', ') };
+  });
+}
+const rate = (n, d) => d ? Math.round(n / d * 100) + '%' : '-';
+function partTable() {
+  const rows = partRows(), sum = (k) => rows.reduce((n, r) => n + r[k], 0);
+  const line = (name, total, count, times, who) => '<tr>' + td(name) + td(total || '-') + td(count) + td(rate(count, total)) + td(times) + td(who, 'l') + '</tr>';
+  const body = rows.map((r) => line(esc(r.part), r.total, r.count, r.times, esc(r.names)));
+  if (rows.length) body.push(line('합계', sum('total'), sum('count'), sum('times'), ''));
+  return table(['파트', '대원 수', '참가 대원', '참여율', '참가 연인원', '참가자 이름'], body, '표시할 대원명단이 없습니다.')
+    + '<p class="note">참가 대원은 중복을 뺀 인원, 참가 연인원은 팀마다 센 인원입니다.</p>';
 }
 function songRows() {
   const m = new Map();
@@ -197,7 +215,8 @@ const VIEWS = [
     + '<p class="note">같은 제목으로 2팀 이상 신청한 곡은 노란색으로 표시됩니다.</p>',
   () => tools('<label><input type="checkbox" id="om"' + (onlyMulti ? ' checked' : '') + '> 2팀 이상 참가자만 보기</label>') + table(['이름', '파트', '참가 팀 수', '참가 곡(팀유형)'],
     memberRows().filter((m) => !onlyMulti || m.list.length > 1).map((m) => '<tr' + (m.list.length > 1 ? ' class="multi"' : '') + '>' + td(esc(m.name)) + td(esc(m.part)) + td(m.list.length) + td(m.list.map((a) => esc(a.title.replace(/\s*\n\s*/g, ' ') + ' (' + a.team + ')')).join('\n'), 'l') + '</tr>'),
-    onlyMulti ? '2팀 이상 참가하는 대원이 없습니다.' : '') + '<p class="note">2팀 이상 참가하는 대원은 노란색으로 표시됩니다.</p>'
+    onlyMulti ? '2팀 이상 참가하는 대원이 없습니다.' : '') + '<p class="note">2팀 이상 참가하는 대원은 노란색으로 표시됩니다.</p>',
+  () => tools() + partTable()
 ];
 function draw() {
   $('#sum').innerHTML = '<div><b>' + D.apps.length + '</b>참가팀</div><div><b>' + uniq(D.apps) + '</b>참가 대원(중복 제외)</div><div><b>' + memberRows().filter((m) => m.list.length > 1).length + '</b>2팀 이상 대원</div>';
@@ -210,6 +229,7 @@ function csv() {
   if (tab === 0) rows = [['번호', '제목', '참가자수', '참가자이름', '팀유형', '노래유형', '요청사항', '신청시각']].concat(D.apps.map((a, i) => [i + 1, a.title, a.members.length, names(a), a.team, gText(a), a.request, when(a.created_at)]));
   else if (tab === 1) rows = [['팀 유형'].concat(GENRES, ['합계'])].concat(crossRows());
   else if (tab === 2) rows = [['제목', '신청 팀 수', '노래유형', '참가자']].concat(songRows().map((s) => [s.title, s.list.length, s.list.map(gText).join(', '), s.list.map(names).join(' / ')]));
+  else if (tab === 4) rows = [['파트', '대원 수', '참가 대원', '참여율', '참가 연인원', '참가자 이름']].concat(partRows().map((r) => [r.part, r.total, r.count, rate(r.count, r.total), r.times, r.names]));
   else rows = [['이름', '파트', '참가 팀 수', '참가 곡']].concat(memberRows().map((m) => [m.name, m.part, m.list.length, m.list.map((a) => a.title).join(' / ')]));
   const cell = (v) => { let s = String(v); if (/^[=+\-@\t\r]/.test(s)) s = "'" + s; return '"' + s.replace(/"/g, '""') + '"'; };
   const a = document.createElement('a');
@@ -217,8 +237,8 @@ function csv() {
   a.download = '2026_송년회_' + TABS[tab].replace(/ /g, '_') + '.csv'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
 }
 async function load(manual) {
-  const r = await rpc('end2026_status');
-  if (r.ok) { D = r; $('#state').hidden = true; $('#main').hidden = false; const w = $('.tw'), x = w ? [w.scrollLeft, w.scrollTop] : null; draw(); if (x && $('.tw')) { $('.tw').scrollLeft = x[0]; $('.tw').scrollTop = x[1]; } return; }
+  const [r, base] = await Promise.all([rpc('end2026_status'), rpc('end2026_public')]);
+  if (r.ok) { r.roster = base.ok ? base.roster : (D ? D.roster : []); D = r; $('#state').hidden = true; $('#main').hidden = false; const w = $('.tw'), x = w ? [w.scrollLeft, w.scrollTop] : null; draw(); if (x && $('.tw')) { $('.tw').scrollLeft = x[0]; $('.tw').scrollTop = x[1]; } return; }
   if (!D) $('#state').textContent = r.error === 'NOT_SETUP' ? '현황 화면을 준비하고 있습니다.' : '연결하지 못했습니다. 잠시 후 새로고침해 주세요.';
   else if (manual) modal('새로 불러오지 못했습니다. 잠시 후 다시 시도해 주세요.');
 }
