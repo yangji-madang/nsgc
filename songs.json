@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-02T13:35:21.296Z",
+ "updated": "2026-12-08T08:45:21.122Z",
  "settings": {
   "title": "2026년 시온찬양대 찬양곡목",
   "subLabel": "2026년 주일 찬양보기",
@@ -13,6 +13,12 @@
     "subLabel": "2026년 주일 찬양보기",
     "subUrl": "https://buly.kr/Gkv8sMl",
     "importFrom": "2026-08-02"
+   },
+   "2027": {
+    "title": "2027년 시온찬양대 찬양곡목",
+    "subLabel": "2027년 주일 찬양보기",
+    "subUrl": "",
+    "importFrom": "2027-01-01"
    }
   }
  },
@@ -1712,6 +1718,300 @@
     }
    ],
    "manual": true
+  },
+  {
+   "date": "2027-01-17",
+   "season": "",
+   "book": "시온4",
+   "page": "43",
+   "title": "나는 주를 섬기는 것에",
+   "links": [
+    {
+     "part": "All",
+     "type": "youtube",
+     "url": "https://buly.kr/6tdAfYb"
+    },
+    {
+     "part": "Sop",
+     "type": "youtube",
+     "url": "https://youtu.be/qtUjDIdknzM?si=9ELiAMCKNCcLnh0v"
+    },
+    {
+     "part": "Alt",
+     "type": "youtube",
+     "url": "https://youtu.be/As7ueupg8e4?si=_7A1A-ttTngJlu7R"
+    },
+    {
+     "part": "Ten",
+     "type": "youtube",
+     "url": "https://youtu.be/B-gr_YmwLRI?si=_BZDgv4lgukhKbEy"
+    },
+    {
+     "part": "Bas",
+     "type": "youtube",
+     "url": "https://youtu.be/PyftpPLZVJ4?si=twFEv4hwd-vE9-Ro"
+    },
+    {
+     "part": "All",
+     "type": "mp3",
+     "url": "https://1drv.ms/u/c/619d880fa7b6f451/IQCYz0-lhtxzRbDHGPvlyQSGARufxP8g-KM3M13civ_32fU?e=zfNJsy"
+    },
+    {
+     "part": "Sop",
+     "type": "mp3",
+     "url": "https://1drv.ms/u/c/619d880fa7b6f451/IQD9oNcDVOd5R5xPewz7eDG5AR7N40kgvMaKoBaefzfqTZg?e=TyPH75"
+    },
+    {
+     "part": "Alt",
+     "type": "mp3",
+     "url": "https://1drv.ms/u/c/619d880fa7b6f451/IQCdGX9h2BfJTYx8WX4yafXAAR7QXqyggLHgo5NWDWGSHVo?e=rB7pSd"
+    },
+    {
+     "part": "Ten",
+     "type": "mp3",
+     "url": "https://1drv.ms/u/c/619d880fa7b6f451/IQBbFO2VF46OSJYB07HVRpLCAQh7kVIzY3F3K9Mr1GP1IAs?e=I7rcoV"
+    },
+    {
+     "part": "Bas",
+     "type": "mp3",
+     "url": "https://1drv.ms/u/c/619d880fa7b6f451/IQC3VW1GrvP2TITdAhpH7VRPAdHvl9azh7F7z9ngSsAi0Xg?e=dn6JCq"
+    },
+    {
+     "part": "All",
+     "type": "mp4",
+     "url": "https://1drv.ms/v/c/619d880fa7b6f451/IQC-tpGSg2bBTJleYbf_JThwAQUFAX2nw4wh6FpNzjn-KPQ?e=EqbrYz"
+    },
+    {
+     "part": "Sop",
+     "type": "mp4",
+     "url": "https://1drv.ms/v/c/619d880fa7b6f451/IQDsxMUUseBgRolGO426ZLaUAcDeQVcbgpRWrDfDT8otzxM?e=YSNrRY"
+    },
+    {
+     "part": "Alt",
+     "type": "mp4",
+     "url": "https://1drv.ms/v/c/619d880fa7b6f451/IQBuD0qMYggFSJW1MORzs76JAb30ctlhOfQzGBaYB3YEYnQ?e=7ZW4ih"
+    },
+    {
+     "part": "Ten",
+     "type": "mp4",
+     "url": "https://1drv.ms/v/c/619d880fa7b6f451/IQBLvYL1qT64S6UtgUVibiEpASiCJxwxpOeAfAeoDd2N274?e=VR0Xex"
+    },
+    {
+     "part": "Bas",
+     "type": "mp4",
+     "url": "https://1drv.ms/v/c/619d880fa7b6f451/IQCtS5hblqktQJNxfAjXX3gZAYVEfmcR5Jk7T6Y6fu_KTpE?e=IOmuhR"
+    }
+   ]
+  },
+  {
+   "date": "2027-01-24",
+   "season": "",
+   "book": "시온3",
+   "page": "1",
+   "title": "거룩한 성",
+   "links": []
+  },
+  {
+   "date": "2027-01-31",
+   "season": "",
+   "book": "시온4",
+   "page": "21",
+   "title": "염려하지 말라",
+   "links": [
+    {
+     "part": "All",
+     "type": "youtube",
+     "url": "https://buly.kr/7QNRcQU"
+    },
+    {
+     "part": "Sop",
+     "type": "youtube",
+     "url": "https://buly.kr/GP45e35"
+    },
+    {
+     "part": "Alt",
+     "type": "youtube",
+     "url": "https://buly.kr/FLZmxNn"
+    },
+    {
+     "part": "Ten",
+     "type": "youtube",
+     "url": "https://buly.kr/Gktbbgi"
+    },
+    {
+     "part": "Bas",
+     "type": "youtube",
+     "url": "https://buly.kr/6tdAg0d"
+    }
+   ]
+  },
+  {
+   "date": "2027-02-07",
+   "season": "",
+   "book": "시온7",
+   "page": "37",
+   "title": "하나님의 부르심",
+   "links": []
+  },
+  {
+   "date": "2027-02-14",
+   "season": "",
+   "book": "시온7",
+   "page": "48",
+   "title": "믿음의 고백",
+   "links": []
+  },
+  {
+   "date": "2027-02-21",
+   "season": "",
+   "book": "시온7",
+   "page": "30",
+   "title": "하나님의 열심",
+   "links": []
+  },
+  {
+   "date": "2027-02-28",
+   "season": "",
+   "book": "고난",
+   "page": "1",
+   "title": "겸손의 왕",
+   "links": [
+    {
+     "part": "All",
+     "type": "youtube",
+     "url": "https://buly.kr/H6jBBqm"
+    },
+    {
+     "part": "Sop",
+     "type": "youtube",
+     "url": "https://buly.kr/2qZnjmj"
+    },
+    {
+     "part": "Alt",
+     "type": "youtube",
+     "url": "https://buly.kr/8Ts37tj"
+    },
+    {
+     "part": "Ten",
+     "type": "youtube",
+     "url": "https://buly.kr/4xYtVZG"
+    },
+    {
+     "part": "Bas",
+     "type": "youtube",
+     "url": "https://buly.kr/2qZnjnU"
+    }
+   ]
+  },
+  {
+   "date": "2027-03-07",
+   "season": "",
+   "book": "시온7",
+   "page": "22",
+   "title": "베드로의 고백",
+   "links": []
+  },
+  {
+   "date": "2027-03-14",
+   "season": "",
+   "book": "고난",
+   "page": "21",
+   "title": "내 고통 살피소서",
+   "links": [
+    {
+     "part": "All",
+     "type": "youtube",
+     "url": "https://buly.kr/1cAanhP"
+    },
+    {
+     "part": "Sop",
+     "type": "youtube",
+     "url": "https://youtu.be/h_XHTnk78HY"
+    },
+    {
+     "part": "Alt",
+     "type": "youtube",
+     "url": "https://youtu.be/ni6i807DgKw"
+    },
+    {
+     "part": "Ten",
+     "type": "youtube",
+     "url": "https://youtu.be/MjLlWL6cOkM"
+    },
+    {
+     "part": "Bas",
+     "type": "youtube",
+     "url": "https://youtu.be/Q6xhSNckmU0"
+    }
+   ]
+  },
+  {
+   "date": "2027-03-21",
+   "season": "",
+   "book": "시온6",
+   "page": "8",
+   "title": "그가",
+   "links": [
+    {
+     "part": "All",
+     "type": "youtube",
+     "url": "https://buly.kr/GvoQCum"
+    },
+    {
+     "part": "Sop",
+     "type": "youtube",
+     "url": "https://buly.kr/3j9adkg"
+    },
+    {
+     "part": "Alt",
+     "type": "youtube",
+     "url": "https://buly.kr/GZyuFJr"
+    },
+    {
+     "part": "Ten",
+     "type": "youtube",
+     "url": "https://buly.kr/AlltsOK"
+    },
+    {
+     "part": "Bas",
+     "type": "youtube",
+     "url": "https://buly.kr/31UYiTt"
+    }
+   ]
+  },
+  {
+   "date": "2027-03-28",
+   "season": "",
+   "book": "메시아",
+   "page": "163",
+   "title": "할렐루야",
+   "links": [
+    {
+     "part": "All",
+     "type": "youtube",
+     "url": "https://youtu.be/odQNhR289Y8?si=JKKdB1ClFfL3v5Z7"
+    },
+    {
+     "part": "Sop",
+     "type": "youtube",
+     "url": "https://youtu.be/Q2KJ3A3XWTQ?si=d6bliFthE8XCx4F0"
+    },
+    {
+     "part": "Alt",
+     "type": "youtube",
+     "url": "https://youtu.be/4luHbMeZqEg?si=d3RsTahNq8nLSRCp"
+    },
+    {
+     "part": "Ten",
+     "type": "youtube",
+     "url": "https://youtu.be/sL-GRYE5yxw?si=LhAw-XPWVL8B7Hcb"
+    },
+    {
+     "part": "Bas",
+     "type": "youtube",
+     "url": "https://youtu.be/0wU7x-3c4ww?si=OD5h5AiZ63sLOD5R"
+    }
+   ]
   }
  ]
 }
