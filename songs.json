@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-08T19:30:49.477Z",
+ "updated": "2026-12-08T19:34:31.012Z",
  "settings": {
   "title": "2026년 시온찬양대 찬양곡목",
   "subLabel": "2026년 주일 찬양보기",
@@ -1837,49 +1837,9 @@
      "url": "https://youtu.be/t7SP_BzpN44?si=MR-vNi9NkaILjINO"
     },
     {
-     "part": "Sop",
-     "type": "youtube",
-     "url": "https://youtu.be/2e7HyaTBW58?si=INlVszcKGyjoIE2z"
-    },
-    {
-     "part": "Alt",
-     "type": "youtube",
-     "url": "https://youtu.be/SpHX35cX3cU?si=He-fbsOrQguDJP64"
-    },
-    {
-     "part": "Ten",
-     "type": "youtube",
-     "url": "https://youtu.be/DW2bpkCiHUA?si=a0y619sZkm_Lk_mr"
-    },
-    {
-     "part": "Bas",
-     "type": "youtube",
-     "url": "https://youtu.be/ULzXoL7w6ug?si=VEvXnNwQ3omyVEV0"
-    },
-    {
      "part": "All",
      "type": "mp3",
      "url": "https://1drv.ms/u/c/619d880fa7b6f451/IQBHfd1f_4h7TqX9yt5wCvftAVWl-VW4LvV8DvvE2pdFA8g?e=7SUdxQ"
-    },
-    {
-     "part": "Sop",
-     "type": "mp3",
-     "url": "https://1drv.ms/u/c/619d880fa7b6f451/IQBaaqNtgt4tR5v8mupC4Bs9AVnHVr_Dg3pQDZ2sSlRAIUo?e=EIoZuF"
-    },
-    {
-     "part": "Alt",
-     "type": "mp3",
-     "url": "https://1drv.ms/u/c/619d880fa7b6f451/IQDA6gxCJAndRaG1K2NeZI3bAUc8jDFkZXrahCAFp0p8IYw?e=NPriuQ"
-    },
-    {
-     "part": "Ten",
-     "type": "mp3",
-     "url": "https://1drv.ms/u/c/619d880fa7b6f451/IQDQj8AhInb_T6duYjWqWIt9ASNJrq2l_qQjNJ-4M6we15Y?e=m6Yw2N"
-    },
-    {
-     "part": "Bas",
-     "type": "mp3",
-     "url": "https://1drv.ms/u/c/619d880fa7b6f451/IQBfolHasTp8R5j76-6DJWHoAR1IQB50ehGumECUHfKW09M?e=5ZHjD7"
     },
     {
      "part": "All",
@@ -1888,8 +1848,28 @@
     },
     {
      "part": "Sop",
+     "type": "youtube",
+     "url": "https://youtu.be/2e7HyaTBW58?si=INlVszcKGyjoIE2z"
+    },
+    {
+     "part": "Sop",
+     "type": "mp3",
+     "url": "https://1drv.ms/u/c/619d880fa7b6f451/IQBaaqNtgt4tR5v8mupC4Bs9AVnHVr_Dg3pQDZ2sSlRAIUo?e=EIoZuF"
+    },
+    {
+     "part": "Sop",
      "type": "mp4",
      "url": "https://1drv.ms/v/c/619d880fa7b6f451/IQCVrAtakxepTIJGVbJe5y8kAbuqoTybsiZtG8mUtpw-BhY?e=Ik7ufK"
+    },
+    {
+     "part": "Alt",
+     "type": "youtube",
+     "url": "https://youtu.be/SpHX35cX3cU?si=He-fbsOrQguDJP64"
+    },
+    {
+     "part": "Alt",
+     "type": "mp3",
+     "url": "https://1drv.ms/u/c/619d880fa7b6f451/IQDA6gxCJAndRaG1K2NeZI3bAUc8jDFkZXrahCAFp0p8IYw?e=NPriuQ"
     },
     {
      "part": "Alt",
@@ -1898,8 +1878,28 @@
     },
     {
      "part": "Ten",
+     "type": "youtube",
+     "url": "https://youtu.be/DW2bpkCiHUA?si=a0y619sZkm_Lk_mr"
+    },
+    {
+     "part": "Ten",
+     "type": "mp3",
+     "url": "https://1drv.ms/u/c/619d880fa7b6f451/IQDQj8AhInb_T6duYjWqWIt9ASNJrq2l_qQjNJ-4M6we15Y?e=m6Yw2N"
+    },
+    {
+     "part": "Ten",
      "type": "mp4",
      "url": "https://1drv.ms/v/c/619d880fa7b6f451/IQCBe-U3ijVOTZ0txOqKUtahAR-sJHoTIE-7wv3B9S6zf2E?e=OTmbgg"
+    },
+    {
+     "part": "Bas",
+     "type": "youtube",
+     "url": "https://youtu.be/ULzXoL7w6ug?si=VEvXnNwQ3omyVEV0"
+    },
+    {
+     "part": "Bas",
+     "type": "mp3",
+     "url": "https://1drv.ms/u/c/619d880fa7b6f451/IQBfolHasTp8R5j76-6DJWHoAR1IQB50ehGumECUHfKW09M?e=5ZHjD7"
     },
     {
      "part": "Bas",
@@ -1907,6 +1907,12 @@
      "url": "https://1drv.ms/v/c/619d880fa7b6f451/IQB4pUoBEk8UQ7ZSV_Y-yUWwAYEIg41ZT0lVRBuKpIjIKmA?e=Q2FvAq"
     }
    ],
+   "ref": {
+    "text": "'26.2.8. 주일찬양 [유튜브]",
+    "urls": [
+     "https://youtu.be/DJfV2pRWZjI?si=cLj_BF5ohoFQ4IJz"
+    ]
+   },
    "manual": true
   },
   {
