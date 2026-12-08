@@ -585,7 +585,10 @@ function parseWorkbook(buf){
   const C=(col,r)=>ws[col+r], link=c=>c&&c.l&&c.l.Target&&cellText(c).trim()?String(c.l.Target).trim():'';
   const PC={H:'All',I:'Sop',J:'Alt',K:'Ten',L:'Bas'};
   const out=[]; let cur=null;
-  for(let r=6;r<=rng.e.r+1;r++){
+  // 머리글 행(B열 「Date」 또는 「날짜」)을 찾아 그 다음 행부터 읽음 : 엑셀마다 머리글 위치가 다름(2026년 5행, 2027년 1행)
+  let start=1;
+  for(let r=1;r<=Math.min(rng.e.r+1,30);r++){ if(/^(date|날짜)$/i.test(cellText(C('B',r)).trim())){ start=r+1; break; } }
+  for(let r=start;r<=rng.e.r+1;r++){
     const bC=C('B',r), g=cellText(C('G',r)).replace(/\s+/g,' ').trim();
     const dt=parseDateCell(bC,year);
     let type=null;

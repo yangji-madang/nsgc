@@ -144,6 +144,7 @@
   .song-refs a{color:var(--hl-ink); font-weight:700; text-decoration:underline; text-underline-offset:2px;}
   .song-refs a::before{content:"▶ "; font-size:10px; text-decoration:none; display:inline-block; margin-right:2px;}
   .song-note{margin:-3px 0 7px; font-size:13px; font-weight:700; color:var(--season-ink); white-space:pre-line; line-height:1.45;}
+  .prep-note{font-size:13px; font-weight:700; color:var(--ink-faint); padding:2px 0;}
   .part-note{font-size:13px; font-weight:700; color:var(--ink-soft); padding:5px 0;}
   .linklist{display:flex; flex-direction:column; gap:4px;}
   .linkrow{display:flex; align-items:center; gap:5px;}
@@ -2085,7 +2086,9 @@ function startApp(){
       });
       var pnotes = song.partNotes || {};
       var noteParts = Object.keys(pnotes).filter(function(p){ return state.part === 'ALL' || state.part === p; });
-      if(!full.length && !normal.length && !messiah.length && !noteParts.length) return;
+      // 링크가 아직 하나도 없는 곡은 파트·파일 조건이 '전체'일 때만 「준비 중」으로 표시
+      var noLinks = !(song.links || []).length && !Object.keys(pnotes).length;
+      if(!full.length && !normal.length && !messiah.length && !noteParts.length && !(noLinks && state.part === 'ALL' && state.type === 'ALL')) return;
       shown++;
       if(state.year === 'ALL' && yr(song) !== lastY){
         lastY = yr(song);
@@ -2149,6 +2152,7 @@ function startApp(){
         ll.appendChild(mr);
       }
 
+      if(noLinks){ var pr = document.createElement('div'); pr.className = 'prep-note'; pr.textContent = '연습 자료 준비 중입니다.'; ll.appendChild(pr); }
       card.appendChild(ll); listEl.appendChild(card);
     });
     emptyEl.hidden = shown !== 0;

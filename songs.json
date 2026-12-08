@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-08T08:58:54.496Z",
+ "updated": "2026-12-08T09:04:44.103Z",
  "settings": {
   "title": "2026년 시온찬양대 찬양곡목",
   "subLabel": "2026년 주일 찬양보기",
@@ -1732,8 +1732,178 @@
    "manual": true
   },
   {
-   "date": "2027-01-17",
+   "date": "2027-01-03",
    "season": "신년주일",
+   "book": "추수감사",
+   "page": "99",
+   "title": "은혜아니면",
+   "links": [
+    {
+     "part": "All",
+     "type": "youtube",
+     "url": "https://buly.kr/GP5bVgC"
+    },
+    {
+     "part": "Sop",
+     "type": "youtube",
+     "url": "https://buly.kr/HHfOQ1r"
+    },
+    {
+     "part": "Alt",
+     "type": "youtube",
+     "url": "https://buly.kr/Gkv7TY5"
+    },
+    {
+     "part": "Ten",
+     "type": "youtube",
+     "url": "https://buly.kr/883zPdN"
+    },
+    {
+     "part": "Bas",
+     "type": "youtube",
+     "url": "https://buly.kr/1RHC8WI"
+    },
+    {
+     "part": "All",
+     "type": "mp3",
+     "url": "https://1drv.ms/u/c/619d880fa7b6f451/IQA9Bii3Kj5CT4uSR4rRLi97ASaTU4df8dkjSZr7IBo6n_Q?e=EfyU03"
+    },
+    {
+     "part": "Sop",
+     "type": "mp3",
+     "url": "https://naver.me/FiPXhsd3"
+    },
+    {
+     "part": "Alt",
+     "type": "mp3",
+     "url": "https://naver.me/5RAxZqSf"
+    },
+    {
+     "part": "Ten",
+     "type": "mp3",
+     "url": "https://naver.me/5fduDyIJ"
+    },
+    {
+     "part": "Bas",
+     "type": "mp3",
+     "url": "https://naver.me/56XkwFxv"
+    },
+    {
+     "part": "All",
+     "type": "mp4",
+     "url": "https://1drv.ms/v/c/619d880fa7b6f451/IQBA4-yPZhnCSaTrRAeSjKTqATQX5o43KSdsUffixulyayk?e=X1lgLI"
+    },
+    {
+     "part": "Sop",
+     "type": "mp4",
+     "url": "https://naver.me/GcAy3hfc"
+    },
+    {
+     "part": "Alt",
+     "type": "mp4",
+     "url": "https://naver.me/FjmRpHxN"
+    },
+    {
+     "part": "Ten",
+     "type": "mp4",
+     "url": "https://naver.me/GXFbdlzC"
+    },
+    {
+     "part": "Bas",
+     "type": "mp4",
+     "url": "https://naver.me/FiPXhZdn"
+    }
+   ],
+   "manual": true
+  },
+  {
+   "date": "2027-01-10",
+   "season": "",
+   "book": "시온4",
+   "page": "55",
+   "title": "살아계신 주",
+   "links": [
+    {
+     "part": "All",
+     "type": "youtube",
+     "url": "https://youtu.be/t7SP_BzpN44?si=MR-vNi9NkaILjINO"
+    },
+    {
+     "part": "Sop",
+     "type": "youtube",
+     "url": "https://youtu.be/2e7HyaTBW58?si=INlVszcKGyjoIE2z"
+    },
+    {
+     "part": "Alt",
+     "type": "youtube",
+     "url": "https://youtu.be/SpHX35cX3cU?si=He-fbsOrQguDJP64"
+    },
+    {
+     "part": "Ten",
+     "type": "youtube",
+     "url": "https://youtu.be/DW2bpkCiHUA?si=a0y619sZkm_Lk_mr"
+    },
+    {
+     "part": "Bas",
+     "type": "youtube",
+     "url": "https://youtu.be/ULzXoL7w6ug?si=VEvXnNwQ3omyVEV0"
+    },
+    {
+     "part": "All",
+     "type": "mp3",
+     "url": "https://1drv.ms/u/c/619d880fa7b6f451/IQBHfd1f_4h7TqX9yt5wCvftAVWl-VW4LvV8DvvE2pdFA8g?e=7SUdxQ"
+    },
+    {
+     "part": "Sop",
+     "type": "mp3",
+     "url": "https://1drv.ms/u/c/619d880fa7b6f451/IQBaaqNtgt4tR5v8mupC4Bs9AVnHVr_Dg3pQDZ2sSlRAIUo?e=EIoZuF"
+    },
+    {
+     "part": "Alt",
+     "type": "mp3",
+     "url": "https://1drv.ms/u/c/619d880fa7b6f451/IQDA6gxCJAndRaG1K2NeZI3bAUc8jDFkZXrahCAFp0p8IYw?e=NPriuQ"
+    },
+    {
+     "part": "Ten",
+     "type": "mp3",
+     "url": "https://1drv.ms/u/c/619d880fa7b6f451/IQDQj8AhInb_T6duYjWqWIt9ASNJrq2l_qQjNJ-4M6we15Y?e=m6Yw2N"
+    },
+    {
+     "part": "Bas",
+     "type": "mp3",
+     "url": "https://1drv.ms/u/c/619d880fa7b6f451/IQBfolHasTp8R5j76-6DJWHoAR1IQB50ehGumECUHfKW09M?e=5ZHjD7"
+    },
+    {
+     "part": "All",
+     "type": "mp4",
+     "url": "https://1drv.ms/v/c/619d880fa7b6f451/IQAn9gCeqT8ORol5jt7N3WMtAcQzeZ8La4yxnmpaI1kujI4?e=3dWTtT"
+    },
+    {
+     "part": "Sop",
+     "type": "mp4",
+     "url": "https://1drv.ms/v/c/619d880fa7b6f451/IQCVrAtakxepTIJGVbJe5y8kAbuqoTybsiZtG8mUtpw-BhY?e=Ik7ufK"
+    },
+    {
+     "part": "Alt",
+     "type": "mp4",
+     "url": "https://1drv.ms/v/c/619d880fa7b6f451/IQDxY0OvZId4RbuSpboEfH1SASRMyGpapj50V4W-QifIKXw?e=bHy2DA"
+    },
+    {
+     "part": "Ten",
+     "type": "mp4",
+     "url": "https://1drv.ms/v/c/619d880fa7b6f451/IQCBe-U3ijVOTZ0txOqKUtahAR-sJHoTIE-7wv3B9S6zf2E?e=OTmbgg"
+    },
+    {
+     "part": "Bas",
+     "type": "mp4",
+     "url": "https://1drv.ms/v/c/619d880fa7b6f451/IQB4pUoBEk8UQ7ZSV_Y-yUWwAYEIg41ZT0lVRBuKpIjIKmA?e=Q2FvAq"
+    }
+   ],
+   "manual": true
+  },
+  {
+   "date": "2027-01-17",
+   "season": "",
    "book": "시온4",
    "page": "43",
    "title": "나는 주를 섬기는 것에",
