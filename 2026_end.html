@@ -61,6 +61,8 @@ main{padding:14px 14px 8px}
 .chips span{display:flex;align-items:center;justify-content:center;height:100%;border:1.5px solid #d6c8cd;border-radius:10px;padding:5px 4px;font-weight:700;font-size:15px;text-align:center;background:#fff;cursor:pointer;white-space:nowrap}
 .chips input:checked+span{background:#8f1d2c;border-color:#8f1d2c;color:#fff}
 .chips input:focus-visible+span{outline:3px solid #d99a2b}
+.chips.tm{grid-template-columns:auto auto auto auto;gap:4px}.chips.tm span{font-size:14px;padding:5px 3px}
+@media(max-width:359px){.chips.tm{gap:3px}.chips.tm span{font-size:12.5px;padding:5px 1px}}
 .box{border:1px solid #e3d7da;border-radius:12px;padding:10px;background:#fff}
 .sub{font-size:13px;font-weight:700;color:#6d5b64;margin-bottom:4px}
 .row{display:grid;gap:6px;margin-bottom:10px}
@@ -97,10 +99,11 @@ footer{text-align:right;padding:4px 14px 12px}
         <div class="field">
           <span class="lab">유형</span>
           <div class="line"><span class="mk" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><circle cx="9" cy="8" r="3.6"/><path d="M2 20c0-4 3.1-6.5 7-6.5s7 2.5 7 6.5z"/><circle cx="17" cy="9" r="2.8"/><path d="M17.2 13.4c2.9.1 5 2.2 5 5.3h-4.4c-.1-2.100-1-3.900-2.500-5.100z"/></svg></span>
-          <div class="chips c3" role="radiogroup" aria-label="팀 유형">
+          <div class="chips c4 tm" role="radiogroup" aria-label="팀 유형">
             <label><input type="radio" name="team" value="나혼자"><span>나혼자</span></label>
             <label><input type="radio" name="team" value="둘이서"><span>둘이서</span></label>
             <label><input type="radio" name="team" value="셋이상은 돼야"><span>셋이상은 돼야</span></label>
+            <label><input type="radio" name="team" value="단체"><span>단체</span></label>
           </div>
           </div>
           <div class="line"><span class="mk g" aria-hidden="true">♪</span>
@@ -118,7 +121,7 @@ footer{text-align:right;padding:4px 14px 12px}
           <textarea id="title" rows="2" maxlength="200" placeholder="곡명(연주곡명)을 입력해 주세요"></textarea>
         </div>
         <div class="field">
-          <span class="lab">참가자<span class="hint"> * 이름을 직접 입력하시거나 명단에서 선택하신 후 [추가]버튼을 누르세요.</span></span>
+          <span class="lab">참가자<span class="hint"> * 이름을 직접 입력하시거나 명단에서 선택하신 후 [추가]버튼을 누르세요.<br> * 단체팀은 대표자 이름만 입력하세요.</span></span>
           <div class="box">
             <div class="sub">이름 입력</div>
             <div class="row r-name">
@@ -287,7 +290,7 @@ $('#f').onsubmit = async (e) => {
   const val = (n) => (document.querySelector('input[name=' + n + ']:checked') || {}).value || '';
   const team = val('team'), genre = val('genre'), title = $('#title').value.trim(), etc = genre === '기타' ? $('#etc').value.trim() : '', req = $('#req').value;
   const n = picked.length;
-  const miss = !team ? '팀 유형(나혼자, 둘이서, 셋이상은 돼야)을 선택해 주세요.'
+  const miss = !team ? '팀 유형(나혼자, 둘이서, 셋이상은 돼야, 단체)을 선택해 주세요.'
     : !genre ? '노래유형(찬양, 일반노래, 악기연주, 기타)을 선택해 주세요.'
     : genre === '기타' && !etc ? '기타 유형을 입력해 주세요.'
     : !title ? '제목을 입력해 주세요.'
