@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-12T02:17:06.244Z",
+ "updated": "2026-12-13T12:21:30.736Z",
  "settings": {
   "title": "2026년 시온찬양대 찬양곡목",
   "subLabel": "2026년 주일 찬양보기",
@@ -1673,82 +1673,86 @@
   {
    "date": "2026-12-31",
    "season": "송구영신",
-   "book": "중앙48",
-   "page": "316",
-   "title": "하늘에 계신 우리아버지",
+   "book": "추수감사",
+   "page": "47",
+   "title": "그 은혜가 족하네",
    "links": [
     {
      "part": "All",
      "type": "youtube",
-     "url": "https://youtu.be/wIPtQ8EMg34?si=nJjS9hYnl6xsGrtr"
+     "url": "https://youtu.be/UtCwRAUGPu0?si=j9fli2tfaBBb2NCC"
+    },
+    {
+     "part": "All",
+     "type": "mp3",
+     "url": "https://naver.me/GNJVngE2"
+    },
+    {
+     "part": "All",
+     "type": "mp4",
+     "url": "https://naver.me/Fet4JEn6"
     },
     {
      "part": "Sop",
      "type": "youtube",
-     "url": "https://www.youtube.com/watch?v=tis6BGIk7ng"
+     "url": "https://youtu.be/bVN2uDZ7gXc"
     },
     {
      "part": "Sop",
      "type": "mp3",
-     "url": "https://naver.me/xrzKOkcx"
+     "url": "https://naver.me/FM9zcKA1"
     },
     {
      "part": "Sop",
      "type": "mp4",
-     "url": "https://naver.me/Gy3KVsZ8"
+     "url": "https://naver.me/xD8PJ4EA"
     },
     {
      "part": "Alt",
      "type": "youtube",
-     "url": "https://www.youtube.com/watch?v=BGVUkBsMqzM"
+     "url": "https://youtu.be/mvSSQCHPp8Y"
     },
     {
      "part": "Alt",
      "type": "mp3",
-     "url": "https://naver.me/5imCGki7"
+     "url": "https://naver.me/FP87n9dZ"
     },
     {
      "part": "Alt",
      "type": "mp4",
-     "url": "https://naver.me/F4Wm7bbq"
+     "url": "https://naver.me/GbyoDLJL"
     },
     {
      "part": "Ten",
      "type": "youtube",
-     "url": "https://www.youtube.com/watch?v=Bw0or6G8NVY"
+     "url": "https://youtu.be/LoemsH3oD9Q"
     },
     {
      "part": "Ten",
      "type": "mp3",
-     "url": "https://naver.me/5DZ6TM5W"
+     "url": "https://naver.me/Friy7UTY"
     },
     {
      "part": "Ten",
      "type": "mp4",
-     "url": "https://naver.me/FIcdulsE"
+     "url": "https://naver.me/x2YMjGuM"
     },
     {
      "part": "Bas",
      "type": "youtube",
-     "url": "https://www.youtube.com/watch?v=P7JL-V_Ox90"
+     "url": "https://youtu.be/16wj9y6sIbg"
     },
     {
      "part": "Bas",
      "type": "mp3",
-     "url": "https://naver.me/xk9bYlMu"
+     "url": "https://naver.me/FWT46tkN"
     },
     {
      "part": "Bas",
      "type": "mp4",
-     "url": "https://naver.me/x0O9vlfC"
+     "url": "https://naver.me/GSQuDPpI"
     }
    ],
-   "ref": {
-    "text": "'26.8.30.주일찬양 [유튜브]",
-    "urls": [
-     "https://youtu.be/jhCnTACJ2ZM?si=4B8khkTocyR5796a"
-    ]
-   },
    "manual": true
   },
   {
