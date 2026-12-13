@@ -1,6 +1,6 @@
 {
  "v": 1,
- "updated": "2026-11-04T01:08:29.026Z",
+ "updated": "2026-12-13T12:11:40.600Z",
  "hero": {
   "eyebrow": "NAMSEOUL GRACE CHURCH",
   "ko": "시온찬양대 포털",
@@ -82,6 +82,13 @@
      "desc": "파트별 인원과 출석 통계",
      "url": "zion/dash.html",
      "icon": "users"
+    },
+    {
+     "id": "imxlsyx4o82",
+     "title": "시온찬양대 대원 일람표",
+     "desc": "대원 한 분 한 분, 기억해 봅니다!",
+     "url": "https://yangji-madang.github.io/nsgc/zion/시온찬양대_일람_261213.png",
+     "icon": "link"
     },
     {
      "id": "imvuw58dfna",
