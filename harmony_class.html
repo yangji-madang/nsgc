@@ -1059,7 +1059,7 @@ body{font-size:14.5px;line-height:1.42}
   document.querySelectorAll('.cy').forEach(function(e){e.textContent=YR;});
   /* 인쇄 시 모든 쪽 하단 우측에 저작권 표기 (연도 실시간) */
   var ps=document.createElement('style');
-  ps.textContent='@page{@bottom-right{content:"(C)'+YR+'. YOON HYUNCHUL,  ALL RIGHT RESERVED.";font-size:8.5pt;color:#444;font-family:"Noto Sans KR","Malgun Gothic",sans-serif}}';
+  ps.textContent='@page{@bottom-center{content:"-" counter(page) "/" counter(pages) "-";font-size:8.5pt;font-weight:700;color:#444;font-family:"Noto Sans KR","Malgun Gothic",sans-serif;white-space:nowrap}@bottom-right{content:"(C)'+YR+'. YOON HYUNCHUL,  ALL RIGHT RESERVED.";font-size:8.5pt;color:#444;font-family:"Noto Sans KR","Malgun Gothic",sans-serif}}';
   document.head.appendChild(ps);
 
   /* ---------- 용어 사전 ---------- */
