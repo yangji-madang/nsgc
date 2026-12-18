@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-18T20:58:42.468Z",
+ "updated": "2026-12-18T22:35:06.977Z",
  "settings": {
   "title": "2026년 시온찬양대 찬양곡목",
   "subLabel": "2026년 주일 찬양보기",
@@ -2174,7 +2174,90 @@
    "book": "시온7",
    "page": "37",
    "title": "하나님의 부르심",
-   "links": []
+   "links": [
+    {
+     "part": "All",
+     "type": "youtube",
+     "url": "https://youtu.be/zKY9VudAch4?si=3pVvOdZqUAyhiWTA"
+    },
+    {
+     "part": "All",
+     "type": "mp3",
+     "url": "https://1drv.ms/u/c/619d880fa7b6f451/IQD9SJCoqsTCRLNe3rwYty7oAW_Nt5Yn3Fi-zc9suHamFng?e=EwBYxy"
+    },
+    {
+     "part": "All",
+     "type": "mp4",
+     "url": "https://1drv.ms/v/c/619d880fa7b6f451/IQBTSWPt6jwXSazqYnCQ-_d1AfBxIMA7IKnn-6CE2ojW_k0?e=LVEvYF"
+    },
+    {
+     "part": "Sop",
+     "type": "youtube",
+     "url": "https://youtu.be/oJnoNjdFXJs?si=r5yLfGsEZCi24TLH"
+    },
+    {
+     "part": "Sop",
+     "type": "mp3",
+     "url": "https://1drv.ms/u/c/619d880fa7b6f451/IQA3vY2BEwvkT60dDZtKkHBEAaxcpqRQRXwY4FKp3bstQ60?e=c3Oxzu"
+    },
+    {
+     "part": "Sop",
+     "type": "mp4",
+     "url": "https://1drv.ms/v/c/619d880fa7b6f451/IQABamDyPUOgS5aq3oeFfXBQAekWzZc_87uD5XUN9mwjfZE?e=nhxaHo"
+    },
+    {
+     "part": "Alt",
+     "type": "youtube",
+     "url": "https://youtu.be/GnSbaSkwUEk?si=UG6A3dELU48R68A4"
+    },
+    {
+     "part": "Alt",
+     "type": "mp3",
+     "url": "https://1drv.ms/u/c/619d880fa7b6f451/IQBDcYxrASLKTZYUAApGhfXqAe_FGdKU8KIgeNkOi6XUIbU?e=UnzwRj"
+    },
+    {
+     "part": "Alt",
+     "type": "mp4",
+     "url": "https://1drv.ms/v/c/619d880fa7b6f451/IQBBBTIF-zXuQbsnnKTVwwaTAVkMAMdrEATQ-Eexczar2jQ?e=nfTCeL"
+    },
+    {
+     "part": "Ten",
+     "type": "youtube",
+     "url": "https://youtu.be/9yjZD0AJZgw?si=T8Mpr1taQaGf1FpH"
+    },
+    {
+     "part": "Ten",
+     "type": "mp3",
+     "url": "https://1drv.ms/u/c/619d880fa7b6f451/IQApCpRf6X36RY56cki03RYNAb9o2VkQmxlDgi-ei0mSo4Y?e=azc6mO"
+    },
+    {
+     "part": "Ten",
+     "type": "mp4",
+     "url": "https://1drv.ms/v/c/619d880fa7b6f451/IQC-4CYABRlETpRd5CS0_utKAT6zSAPTApbLgpssljr4qgk?e=9XMe4l"
+    },
+    {
+     "part": "Bas",
+     "type": "youtube",
+     "url": "https://youtu.be/TPko9Db_vJ4?si=jQjPQieDg_3UuD7j"
+    },
+    {
+     "part": "Bas",
+     "type": "mp3",
+     "url": "https://1drv.ms/u/c/619d880fa7b6f451/IQBL7aDAlwZcRJHCAjya1DrLASpM8rCX6oFWLBZP4F5oKvk?e=ua5UvR"
+    },
+    {
+     "part": "Bas",
+     "type": "mp4",
+     "url": "https://1drv.ms/v/c/619d880fa7b6f451/IQAbn2sCvUVSQJ7OEqmWVDWbAdRQfw3njf4fkKOmJq0TVOk?e=V4mXKf"
+    }
+   ],
+   "ref": {
+    "text": "[사랑의교회 찬양('26.11.15.)]",
+    "urls": [
+     "https://youtu.be/Lix8C2IlX9I?si=FRzckZY_EDIxTTSI"
+    ]
+   },
+   "manual": true
   },
   {
    "date": "2027-02-14",
