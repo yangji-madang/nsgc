@@ -1,6 +1,6 @@
 {
  "v": 1,
- "updated": "2026-12-13T12:24:55.273Z",
+ "updated": "2026-12-26T18:25:08.808Z",
  "bookOrder": [
   "시온2",
   "시온3",
@@ -1153,7 +1153,12 @@
    "composer": "손경민",
    "page": 3,
    "chk": false,
-   "dates": []
+   "dates": [
+    {
+     "d": "2026-12-13",
+     "url": "https://youtu.be/FXbQLCiJekw?si=X6RRG9oNeVf_fXKW"
+    }
+   ]
   },
   {
    "id": "s055",
@@ -2585,6 +2590,10 @@
     {
      "d": "2025-12-21",
      "url": "https://www.youtube.com/watch?v=mLNNxkWPuHk"
+    },
+    {
+     "d": "2026-12-20",
+     "url": "https://youtu.be/LcBwOfgancY?si=zy5aMuaTsT42bS3Z"
     }
    ]
   },
