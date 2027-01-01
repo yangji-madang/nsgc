@@ -2,68 +2,49 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
+<meta name="color-scheme" content="light only">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>2026 시온찬양대 찬양곡목</title>
 <style>
+  /* 2027 새해 : 밝은 바탕(아이보리·하늘) + 진한 글자로 가독성 확보. 휴대폰 다크 모드에서도 밝게 유지 */
   :root{
     color-scheme:light;
-    --bg:#e9ebf2;
+    --bg:#f5f8fd;
     --surface:#ffffff;
-    --filterbar-bg:#a3afdc;
-    --ink:#0f1226;
-    --ink-soft:#383c58;
-    --ink-faint:#5c6083;
-    --line:#c9cddb;
-    --accent:#a9781f;
-    --accent-ink:#7a5c1d;
-    --label-ink:#8a5c00;
-    --hl-ink:#1d3f9a;
-    --hl-bg:#dfe6fb;
-    --season-ink:#b3361b;
-    --t-youtube-bg:#c23a26; --t-youtube-ink:#ffffff;
-    --t-mp3-bg:#1c7a5c;     --t-mp3-ink:#ffffff;
-    --t-mp4-bg:#2f4f9e;     --t-mp4-ink:#ffffff;
-    --messiah-bg:#fff4dc;
-    --messiah-line:#e0b04a;
+    --filterbar-bg:#e4edfb;
+    --ink:#111827;
+    --ink-soft:#2f3a4f;
+    --ink-faint:#566075;
+    --line:#d6dde9;
+    --accent:#9a6410;
+    --accent-ink:#8a560a;
+    --label-ink:#7a4d05;
+    --hl-ink:#1d4ed8;
+    --hl-bg:#e3ecff;
+    --season-ink:#c0341d;
+    --t-youtube-bg:#cf3327; --t-youtube-ink:#ffffff;
+    --t-mp3-bg:#16804a;     --t-mp3-ink:#ffffff;
+    --t-mp4-bg:#2d5bd0;     --t-mp4-ink:#ffffff;
+    --messiah-bg:#fff6e0;
+    --messiah-line:#e6b651;
     --messiah-ink:#7a4a00;
-    --full-bg:#7a3d10;      --full-ink:#fff7ea;
-    --shadow:0 1px 2px rgba(30,35,64,0.06), 0 4px 14px rgba(30,35,64,0.06);
-    --accent-soft-ring:rgba(169,120,31,0.18);
-    --meta-ink:#0f1226;
-  }
-  @media (prefers-color-scheme: dark){
-    :root:not([data-theme="light"]){
-      color-scheme:dark;
-      --bg:#0a0b18; --surface:#1a1d38; --filterbar-bg:#3a4288;
-      --ink:#f8f8fc; --ink-soft:#c6c9e2; --ink-faint:#9195b8; --line:#33375c; --meta-ink:#FFFFFF;
-      --accent:#d9ac57; --accent-ink:#f2d18e; --label-ink:#ffcf70;
-      --hl-ink:#9fc0ff; --hl-bg:#1f2a55; --season-ink:#ff8a6a;
-      --messiah-bg:#3a2e14; --messiah-line:#c9962f; --messiah-ink:#ffd98a;
-      --full-bg:#c7772e; --full-ink:#1f1206;
-      --shadow:0 1px 2px rgba(0,0,0,0.3), 0 6px 18px rgba(0,0,0,0.35);
-    }
-  }
-  :root[data-theme="dark"]{
-    color-scheme:dark;
-    --bg:#0a0b18; --surface:#1a1d38; --filterbar-bg:#3a4288;
-    --ink:#f8f8fc; --ink-soft:#c6c9e2; --ink-faint:#9195b8; --line:#33375c; --meta-ink:#FFFFFF;
-    --accent:#d9ac57; --accent-ink:#f2d18e; --label-ink:#ffcf70;
-    --hl-ink:#9fc0ff; --hl-bg:#1f2a55; --season-ink:#ff8a6a;
-    --messiah-bg:#3a2e14; --messiah-line:#c9962f; --messiah-ink:#ffd98a;
-    --full-bg:#c7772e; --full-ink:#1f1206;
-    --shadow:0 1px 2px rgba(0,0,0,0.3), 0 6px 18px rgba(0,0,0,0.35);
+    --full-bg:#9a4a12;      --full-ink:#ffffff;
+    --shadow:0 1px 2px rgba(28,45,90,0.05), 0 3px 10px rgba(28,45,90,0.06);
+    --accent-soft-ring:rgba(230,168,40,0.28);
+    --meta-ink:#111827;
+    --head-bg:linear-gradient(120deg,#fff8e8 0%,#f3f7ff 55%,#e6f0ff 100%);
   }
 
   *{box-sizing:border-box;}
   html{background:var(--bg);}
   body{
-    margin:0 auto; max-width:424px; min-height:100vh;
+    margin:0 auto; max-width:636px; min-height:100vh;
     background:var(--bg); color:var(--ink);
     font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","맑은 고딕","Noto Sans KR",system-ui,sans-serif;
     -webkit-font-smoothing:antialiased; font-variant-numeric:tabular-nums;
   }
   .topbar{position:sticky; top:env(safe-area-inset-top, 0px); z-index:5; background:var(--bg); border-bottom:1px solid var(--line);}
-  header{padding:12px 14px 8px;}
+  header{padding:12px 14px 9px; background:var(--head-bg); border-bottom:1px solid var(--line);}
   header .eyebrow{font-size:12px; letter-spacing:.09em; color:var(--accent-ink); text-transform:uppercase; font-weight:700; margin:0 0 4px;}
   header h1{font-size:21px; line-height:1.25; margin:0 0 5px; text-wrap:balance; word-break:keep-all; font-weight:800;}
   header .sub-wrap{margin:0;}
@@ -77,7 +58,7 @@
   }
 
   .filterbar{
-    background:var(--bg); padding:2px 10px 8px;
+    background:var(--bg); padding:7px 10px 8px;
     display:flex; flex-direction:column; gap:7px;
   }
   .search-row{
@@ -103,7 +84,7 @@
   .chips::-webkit-scrollbar{display:none;}
   .chip{
     flex:none; appearance:none; cursor:pointer; font-family:inherit;
-    border:1px solid var(--line); background:var(--surface); color:var(--ink-soft);
+    border:1px solid #c3cde0; background:var(--surface); color:var(--ink-soft);
     font-size:13px; font-weight:700; line-height:1.2;
     padding:2px 6px;                    /* 글자에 바짝 붙는 높이 */
     border-radius:999px;
@@ -111,8 +92,6 @@
   }
   .chip:active{transform:scale(.97);}
   .chip.active{background:var(--accent); border-color:var(--accent); color:#fff;}
-  :root[data-theme="dark"] .chip.active{color:#1c1608;}
-  @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .chip.active{color:#1c1608;} }
 
   main{padding:8px 6px 28px;}
   .wd-foot{text-align:right;padding:0 12px 16px;font-size:12px;color:var(--ink-faint);font-weight:500}
@@ -126,7 +105,7 @@
   .next-tag{
     display:inline-block; margin:0 0 6px; padding:1px 8px; border-radius:6px;
     font-size:12px; font-weight:800; letter-spacing:.02em;
-    background:#FFFF00; color:#000000;
+    background:#FFE600; color:#000000;
   }
   .card{
     scroll-margin-top:var(--sticky-h, 150px);
@@ -2017,7 +1996,8 @@ function startApp(){
   var yearEl = document.getElementById('yearChips');
   function renderYears(){
     yearEl.innerHTML = '';
-    var items = (YEARS.length > 1 ? [{key:'ALL', label:'전체'}] : []).concat(YEARS.map(function(y){ return {key:y, label:y + '년'}; }));
+    // 올해 → 작년 → … (최근 연도부터), 두 해 이상이면 맨 끝에 '전체'
+    var items = YEARS.slice().reverse().map(function(y){ return {key:y, label:y + '년'}; }).concat(YEARS.length > 1 ? [{key:'ALL', label:'전체'}] : []);
     items.forEach(function(it){
       yearEl.appendChild(chipBtn(it.label, state.year === it.key, function(){
         if(state.year === it.key) return;
@@ -2214,7 +2194,11 @@ function startApp(){
     }
     var natural = w + extra + 4;
     var vw = document.documentElement.clientWidth || window.innerWidth;
-    if(vw <= 700){
+    // 휴대폰(화면 폭 600 이하, 브라우저 '데스크톱 모드' 포함)은 화면을 꽉 채우고, 그 밖의 큰 화면은 최대 636px(예전 424px의 1.5배)
+    var sw = Math.min(screen.width || vw, screen.height || vw);
+    var phone = vw <= 600 || (sw <= 600 && window.matchMedia && matchMedia('(pointer:coarse)').matches);
+    var CAP = 636;
+    if(true){
       // 휴대폰: 폭 제한 없이 화면을 꽉 채우고, 줄바꿈되면 안 되는 줄(파트 버튼 줄·검색 버튼 줄)이
       // 화면 폭에 딱 맞을 때까지 전체를 확대(축소는 하지 않음 — 기기 글자 크기 설정 존중)
       document.body.style.zoom = ''; document.body.style.maxWidth = 'none';
@@ -2243,11 +2227,11 @@ function startApp(){
         need = Math.max(need, s + PX(fp) + PX(fb));
       });
       need = Math.ceil(need) + 6;
-      var z = need ? Math.max(1, Math.min(1.35, vw / need)) : 1;
-      document.body.style.zoom = String(Math.round(z * 1000) / 1000);
-    } else {
-      document.body.style.zoom = '';
-      document.body.style.maxWidth = natural + 'px';
+      var target = phone ? vw : Math.min(vw, CAP);
+      var z = need ? Math.max(1, Math.min(phone ? 3 : 1.35, target / need)) : 1;
+      z = Math.round(z * 1000) / 1000;
+      document.body.style.zoom = String(z);
+      document.body.style.maxWidth = phone ? 'none' : Math.floor(target / z) + 'px';
     }
   }
   fitWidth();
