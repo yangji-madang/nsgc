@@ -1,6 +1,6 @@
 {
  "v": 1,
- "updated": "2026-12-18T21:42:23.044Z",
+ "updated": "2027-01-01T14:11:54.712Z",
  "hero": {
   "eyebrow": "NAMSEOUL GRACE CHURCH",
   "ko": "시온찬양대 포털",
@@ -14,7 +14,7 @@
    "items": [
     {
      "id": "i1",
-     "title": "2026년 찬양 연습 모음",
+     "title": "2027년 찬양 연습 모음",
      "desc": "곡별 파트 연습 영상과 음원 모음",
      "url": "index.html",
      "icon": "music"
@@ -24,7 +24,8 @@
      "title": "추수감사주일 찬양 연습 모음",
      "desc": "연습 일정과 파트별 연습 자료",
      "url": "https://yangji-madang.github.io/nsgc/2026_Zion_Thanksgiving.html",
-     "icon": "leaf"
+     "icon": "leaf",
+     "hide": true
     }
    ]
   },
