@@ -50,6 +50,7 @@ td.act button:disabled{opacity:.35;cursor:default}
 tr.over-t td{box-shadow:inset 0 3px 0 #1f3a5f}
 tr.over-b td{box-shadow:inset 0 -3px 0 #1f3a5f}
 tr.drag{opacity:.45}
+.cr{text-align:right;font-size:11px;color:#667;margin-top:10px}
 .empty{text-align:center;padding:30px;color:#667}
 .toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:#222;color:#fff;padding:8px 14px;border-radius:20px;font-size:13px;opacity:0;transition:.25s;pointer-events:none;z-index:50;max-width:92%}
 .toast.on{opacity:.92}
@@ -82,6 +83,7 @@ td select,td input{padding:6px 2px;font-size:14px}td select{padding-left:0;paddi
     <thead><tr><th></th><th>순</th><th>날짜</th><th>파트</th><th>이름</th><th>직분</th><th>순서 · 삭제</th></tr></thead>
     <tbody id="tb"></tbody>
   </table>
+  <div class="cr" id="cr"></div>
 </div>
 <div class="toast" id="toast"></div>
 <datalist id="dlRank"><option value="집사"><option value="권사"><option value="자매"><option value="형제"><option value="선생"></datalist>
@@ -97,7 +99,15 @@ function seed(){return SEED.split(';').map(function(x){var a=x.split('|');return
 var D=null,BASE=null,lastAdded=-1,START='',SKEY='prayer_list_start';
 function iso(ms){return new Date(ms).toISOString().slice(0,10);}
 function toSun(v){var m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(v||'');if(!m)return '';var t=Date.UTC(+m[1],+m[2]-1,+m[3]),w=new Date(t).getUTCDay();return iso(t+((7-w)%7)*86400000);}
-function defStart(){return toSun(new Date().toLocaleDateString('sv-SE',{timeZone:'Asia/Seoul'}));}
+/* 오늘(서울) 기준 가장 가까운 일요일 : 월~수는 지난 주일, 목~토는 다음 주일 */
+function defStart(){var t=Date.parse(new Date().toLocaleDateString('sv-SE',{timeZone:'Asia/Seoul'})),w=new Date(t).getUTCDay();return iso(t+(w<=3?-w:7-w)*86400000);}
+/* 그 주일 담당자가 맨 윗줄에 오도록 명단을 순환. 사람별 날짜 배정은 그대로 유지 */
+function rotate(list,st){
+  var ns=defStart(),n=list.length;if(!n||!st)return {d:list,s:st};
+  var k=((Math.round((Date.parse(ns)-Date.parse(st))/(7*86400000))%n)+n)%n;
+  return {d:list.slice(k).concat(list.slice(0,k)),s:ns};
+}
+function align(){var a=rotate(D,START);D=a.d;START=a.s;}
 function dateAt(i){var m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(START);if(!m)return '';return iso(Date.UTC(+m[1],+m[2]-1,+m[3])+7*86400000*i);}
 function md(v){var m=/^\d{4}-(\d{2})-(\d{2})$/.exec(v);return m?(+m[1])+'/'+(+m[2]):'';}
 function $(id){return document.getElementById(id);}
@@ -161,7 +171,7 @@ document.addEventListener('change',function(e){
   if(v!==el.value)toast('일요일로 맞춰 '+md(v)+'(일)로 설정했습니다.',3000);
   var m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(v);
   START=iso(Date.UTC(+m[1],+m[2]-1,+m[3])-7*86400000*i);
-  render();save();
+  align();render();save();
 });
 /* 끌어서 순서 변경 */
 var dragI=-1;
@@ -276,6 +286,13 @@ $('tokTest').onclick=function(){
    .catch(function(x){m.textContent='❌ 연결 실패 ('+x.message+') — 토큰을 확인하세요';});
 };
 window.addEventListener('beforeunload',function(e){if(D&&(BASE===null||BASE!==canon(D))){e.preventDefault();e.returnValue='';}});
+/* 화면을 켜 둔 채 날짜가 바뀐 경우 다시 돌아올 때 맨 윗줄 갱신 */
+document.addEventListener('visibilitychange',function(){
+  if(document.hidden||!D||START===defStart())return;
+  var ok=BASE!==null&&BASE===canon(D);align();if(ok)BASE=canon(D);render();updDirty();
+});
+$('cr').textContent='ⓒ'+defYear()+'. YOON HYUNCHUL, ALL RIGHT RESERVED.';
+function defYear(){return new Date().toLocaleDateString('sv-SE',{timeZone:'Asia/Seoul'}).slice(0,4);}
 /* 시작 : 임시저장 > 발행본(prayer_list.json) > 엑셀 원본 */
 (function(){
   var raw=null;try{raw=localStorage.getItem(KEY);}catch(e){}
@@ -283,11 +300,11 @@ window.addEventListener('beforeunload',function(e){if(D&&(BASE===null||BASE!==ca
   try{START=toSun(localStorage.getItem(SKEY)||'');}catch(e){}
   if(!START)START=defStart();
   D=(dr&&dr.length)?dr:seed();
-  setTop();render();updDirty();
+  align();setTop();render();updDirty();
   fetch('prayer_list.json?'+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null;}).catch(function(){return null;}).then(function(j){
     var pub=j&&norm(j.people);
     var ps=j&&toSun(j.start);
-    if(pub&&pub.length){BASE=canon(pub,ps||START);if(!dr||!dr.length){D=pub;if(ps)START=ps;render();}}
+    if(pub&&pub.length){var a=rotate(pub,ps||START);BASE=canon(a.d,a.s);if(!dr||!dr.length){D=a.d;START=a.s;render();}}
     else BASE=canon(seed(),START);
     updDirty();setTop();
   });
