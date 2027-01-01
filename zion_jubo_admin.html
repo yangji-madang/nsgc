@@ -420,7 +420,7 @@ function bdText(iso){
   var sun=t0-new Date(t0).getUTCDay()*86400000,out=[],cnt=0,WN=['주일','월','화','수','목','금','토'];
   for(var i=0;i<7;i++){
     var d=new Date(sun+i*86400000),m=d.getUTCMonth()+1,dd=d.getUTCDate();
-    var L=BDATA.filter(function(p){var x=/^\d{4}-(\d{2})-(\d{2})$/.exec(p.d);return +x[1]===m&&+x[2]===dd;});
+    var L=BDATA.filter(function(p){return [p.d,p.d2].some(function(v){var x=/^\d{4}-(\d{2})-(\d{2})$/.exec(v||'');return !!x&&+x[1]===m&&+x[2]===dd;});});
     if(!L.length)continue;
     L.sort(function(a,b){return pnm(a.n).localeCompare(pnm(b.n),'ko');});
     cnt+=L.length;
